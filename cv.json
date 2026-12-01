@@ -1,12 +1,12 @@
 {
   "basics": {
     "name": "Johan Meneses",
-    "label": "Senior Frontend Developer",
+    "label": "Frontend Engineer",
     "image": "https://avatars.githubusercontent.com/u/42250585?s=460&u=",
     "email": "johanmeci03@gmail.com",
     "phone": "+573185316578",
     "url": "https://johanmeneses.dev",
-    "summary": "Frontend Developer with 5+ years of experience building web applications with React, Next.js, and TypeScript. Most of my work has been focused on product development, CMS projects with Prismic, and frontend experiences that need to be fast, clear, and easy to maintain. I also have hands-on experience with HTML email development for global audiences of 100K+ subscribers, which has made me comfortable adapting to different team and business needs.\n\nLately, I have also been expanding into backend development with Node.js, NestJS, PostgreSQL, and AI integrations using tools like LangChain and the Anthropic API. My goal is to keep growing into the kind of engineer who can build solid frontend experiences and contribute more across the full product.\n\nBased in Colombia, fully remote, and open to opportunities with US and EU teams.",
+    "summary": "Frontend Engineer with 5+ years of experience building web applications with React, Next.js, and TypeScript. Most of my work has been focused on product development, CMS projects with Prismic, and frontend experiences that need to be fast, clear, and easy to maintain. I also have hands-on experience with HTML email development for global audiences of 100K+ subscribers, which has made me comfortable adapting to different team and business needs.\n\nLately, I have also been expanding into backend development with Node.js, NestJS, PostgreSQL, and AI integrations using tools like LangChain and the Anthropic API. My goal is to keep growing into the kind of engineer who can build solid frontend experiences and contribute more across the full product.\n\nBased in Colombia, fully remote, and open to opportunities with US and EU teams.",
     "location": {
       "address": "",
       "postalCode": "0000",
