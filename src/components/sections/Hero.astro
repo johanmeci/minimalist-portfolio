@@ -8,8 +8,8 @@ import LinkedIn from "@/icons/LinkedIn.astro";
 import CV from "@/icons/CV.astro";
 import ThemeIcon from "../ThemeIcon.astro";
 
-const { name, label, location, profiles, email } = basics;
-const { city, region } = location;
+const { name, location, profiles, email } = basics;
+const { region } = location;
 
 const SOCIAL_ICONS: Record<string, any> = {
   GitHub,
@@ -27,15 +27,14 @@ const printInfo = [email, linkedUrl].filter(Boolean).join(" • ");
   <div class="container">
     <div class="info">
       <h1 data-reveal>{name}</h1>
-      <h2 data-reveal style="--reveal-index: 1">{label}</h2>
-      <span class="location" data-reveal style="--reveal-index: 2">
+      <span class="location" data-reveal style="--reveal-index: 1">
         <WorldMap />
         {region}
       </span>
       <footer class="print">
         {printInfo}
       </footer>
-      <footer class="social-links" data-reveal style="--reveal-index: 3">
+      <footer class="social-links" data-reveal style="--reveal-index: 2">
         {
           email && (
             <a
@@ -76,15 +75,15 @@ const printInfo = [email, linkedUrl].filter(Boolean).join(" • ");
         }
         <ThemeIcon />
       </footer>
-      <p class="cmdk-hint" data-reveal style="--reveal-index: 4">
+      <p class="cmdk-hint" data-reveal style="--reveal-index: 3">
         Press <kbd>⌘</kbd><kbd>K</kbd> for quick actions
       </p>
     </div>
-    <div class="polaroid-wrap" data-reveal style="--reveal-index: 5">
+    <div class="polaroid-wrap" data-reveal style="--reveal-index: 4">
       <figure class="profile-image">
         <img
           src="/assets/johan_profile.jpg"
-          alt={`${name} - ${label} professional headshot`}
+          alt={`Portrait of ${name}`}
           loading="eager"
           width="190"
           height="240"
@@ -118,14 +117,6 @@ const printInfo = [email, linkedUrl].filter(Boolean).join(" • ");
     letter-spacing: -0.03em;
     font-weight: 700;
     text-wrap: balance;
-  }
-
-  h2 {
-    color: var(--text-secondary);
-    font-weight: 500;
-    font-size: 1.25rem;
-    text-wrap: balance;
-    margin: 0;
   }
 
   .polaroid-wrap {
@@ -292,9 +283,6 @@ const printInfo = [email, linkedUrl].filter(Boolean).join(" • ");
     }
     h1 {
       font-size: 2rem;
-    }
-    h2 {
-      font-size: 1.1rem;
     }
   }
 

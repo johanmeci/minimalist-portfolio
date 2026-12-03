@@ -1,0 +1,146 @@
+---
+import { HTML_EMAIL_QA } from "@/data/htmlEmailQa";
+import Layout from "@/layouts/Layout.astro";
+import "@/styles/global.css";
+---
+
+<Layout title={`${HTML_EMAIL_QA.title} — Johan Meneses`} description={HTML_EMAIL_QA.summary} article>
+  <main id="main-content">
+    <a class="back-link" href={`/#${HTML_EMAIL_QA.experienceAnchor}`} data-astro-reload>
+      <span aria-hidden="true">←</span> Back to {HTML_EMAIL_QA.employer}
+    </a>
+
+    <article>
+      <header>
+        <p>{HTML_EMAIL_QA.employer} · Internal tool</p>
+        <h1>{HTML_EMAIL_QA.title}</h1>
+        <p>{HTML_EMAIL_QA.summary}</p>
+      </header>
+
+      <section>
+        <h2>Before and after</h2>
+        <dl class="comparison">
+          <div>
+            <dt>Manual workflow</dt>
+            <dd class="duration">{HTML_EMAIL_QA.timeBefore}</dd>
+            <dd>Review the email, find recurring HTML issues, and edit the markup by hand before testing.</dd>
+          </div>
+          <div>
+            <dt>With the tool</dt>
+            <dd class="duration">{HTML_EMAIL_QA.timeAfter}</dd>
+            <dd>Preview the email, apply checks and fixes, and export the revised HTML for Salesforce testing.</dd>
+          </div>
+        </dl>
+        <p>Approximate production time per email. The estimated savings ranged from {HTML_EMAIL_QA.savings}, depending on the email.</p>
+      </section>
+
+      <section>
+        <h2>How the tool works</h2>
+        <ol class="workflow">
+          <li>Upload the HTML and preview the email.</li>
+          <li>Run validation to surface recurring markup issues.</li>
+          <li>Apply the fixes defined by the tool’s rules.</li>
+          <li>Download the corrected HTML and continue with Salesforce testing.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Why I used rules</h2>
+        <p>
+          I used deterministic rules for the HTML changes so the same input and rule set produce the same result. I integrated a Claude Skill to make the workflow easier to use.
+        </p>
+        <p>
+          Email templates vary in structure. When a new template surfaces an exception, it gives me a concrete case to refine the rules. The exported HTML still goes through the usual testing workflow.
+        </p>
+      </section>
+    </article>
+  </main>
+</Layout>
+
+<style>
+  main {
+    width: min(100%, 800px);
+    margin-inline: auto;
+    padding: 3.5rem 3rem;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  h1 {
+    margin: 0.5rem 0 0.75rem;
+    color: var(--text-primary);
+    font-size: clamp(2rem, 6vw, 3rem);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  section {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+  }
+
+  h2 {
+    margin-bottom: 0.75rem;
+    color: var(--text-primary);
+    font-size: 1.4rem;
+  }
+
+  .comparison {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0 0 0.75rem;
+  }
+
+  .comparison div {
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--bg-primary);
+  }
+
+  .comparison dd,
+  .workflow {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .comparison .duration {
+    margin-bottom: 0.25rem;
+    color: var(--text-primary);
+    font-size: 1.75rem;
+    font-weight: 700;
+  }
+
+  .workflow {
+    display: grid;
+    gap: 0.35rem;
+    padding-inline-start: 1.5rem;
+  }
+
+  p + p {
+    margin-top: 0.75rem;
+  }
+
+  @media (max-width: 560px) {
+    main {
+      padding: 2rem 1.5rem;
+    }
+
+    .comparison {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

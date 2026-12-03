@@ -6,7 +6,7 @@
     "email": "johanmeci03@gmail.com",
     "phone": "+573185316578",
     "url": "https://johanmeneses.dev",
-    "summary": "Frontend Engineer with 5+ years of experience building web applications with React, Next.js, and TypeScript. Most of my work has been focused on product development, CMS projects with Prismic, and frontend experiences that need to be fast, clear, and easy to maintain. I also have hands-on experience with HTML email development for global audiences of 100K+ subscribers, which has made me comfortable adapting to different team and business needs.\n\nLately, I have also been expanding into backend development with Node.js, NestJS, PostgreSQL, and AI integrations using tools like LangChain and the Anthropic API. My goal is to keep growing into the kind of engineer who can build solid frontend experiences and contribute more across the full product.\n\nBased in Colombia, fully remote, and open to opportunities with US and EU teams.",
+    "summary": "I’m a Frontend Engineer with over five years of experience building web applications. I work mainly with React, Next.js, and TypeScript.\n\nI like getting involved while a feature is still taking shape. I want to understand why it’s needed and what someone is trying to get done. When I build a page, I think about the person using it today and the person who’ll need to update it next week.",
     "location": {
       "address": "",
       "postalCode": "0000",
@@ -39,7 +39,7 @@
       "url": "https://www.linkedin.com/company/takeoff-media/",
       "startDate": "2022-07-01",
       "endDate": null,
-      "summary": "→ Develop and maintain web applications using Next.js, React, and TypeScript, integrating Prismic headless CMS to deliver content-driven experiences across multiple markets.\n\n→ Design and execute responsive HTML email campaigns using Stripo, Email on Acid, Braze, and Salesforce Marketing Cloud for 100,000+ subscribers, ensuring cross-client compatibility and rendering consistency.\n\n→ Contribute to Vue.js projects across the team's mixed frontend stack, ensuring performance optimization and long-term code maintainability.\n\nNext.js · React · TypeScript · Prismic · HTML Email Development · Stripo · Email on Acid · Braze · Salesforce Marketing Cloud · Vue.js · REST API"
+      "summary": "→ Built reusable React components for a Next.js application using TypeScript. Content editors could configure section variants in Prismic to assemble and update landing pages themselves.\n\n→ Design and execute responsive HTML email campaigns using Stripo, Email on Acid, Braze, and Salesforce Marketing Cloud for 100,000+ subscribers, ensuring cross-client compatibility and rendering consistency.\n\n→ Contribute to Vue.js projects across the team's mixed frontend stack, ensuring performance optimization and long-term code maintainability.\n\nNext.js · React · TypeScript · Prismic · HTML Email Development · Stripo · Email on Acid · Braze · Salesforce Marketing Cloud · Vue.js · REST API"
     },
     {
       "name": "Siesa",
@@ -47,21 +47,21 @@
       "url": "https://www.linkedin.com/company/siesa/",
       "startDate": "2018-10-01",
       "endDate": "2021-10-01",
-      "summary": "→ Built a company intranet serving 200+ employees with custom WordPress plugins and themes, enabling users to publish posts, view marketing announcements, create peer-to-peer announcements, and authenticate via company Active Directory, improving internal communication and reducing reliance on email.\n\n→ Developed a customer support portal with custom WordPress plugins and themes that allowed clients to create and manage support tickets, communicate with support teams in real time, access product documentation, and join live webinars, reducing support phone line volume by an estimated 40% and enabling the support team to handle more complex issues.\n\n→ Designed MySQL database schemas to support multi-user workflows, real-time communication, and reporting across both platforms.\n\n→ Integrated REST APIs to connect WordPress with internal systems (Active Directory, ticketing backend) and external services, keeping data consistent across the organization.\n\nPHP · WordPress · MySQL · REST API · JavaScript · HTML · CSS · Active Directory Integration · Custom Themes & Plugins"
+      "summary": "→ Built a company intranet serving 200+ employees with custom WordPress plugins and themes, enabling users to publish posts, view marketing announcements, create peer-to-peer announcements, and authenticate via company Active Directory, improving internal communication and reducing reliance on email.\n\n→ Built a self-service support portal for a base of 10,000+ clients using custom WordPress plugins and themes. The portal offered ticket management, real-time communication, product documentation, and live webinars, reducing inbound support calls by an estimated 40%.\n\n→ Designed MySQL database schemas to support multi-user workflows, real-time communication, and reporting across both platforms.\n\n→ Integrated REST APIs to connect WordPress with internal systems (Active Directory, ticketing backend) and external services, keeping data consistent across the organization.\n\nPHP · WordPress · MySQL · REST API · JavaScript · HTML · CSS · Active Directory Integration · Custom Themes & Plugins"
     },
     {
-      "name": "GB Media Group",
+      "name": "GB Media Group SAS",
       "position": "Frontend Developer",
       "startDate": "2017-09-01",
       "endDate": "2018-09-01",
-      "summary": "→ Developed fully responsive, cross-browser websites using React, JavaScript, HTML, and CSS for multiple clients, translating complex designs into clean, maintainable code.\n\n→ Designed and validated high-fidelity prototypes and wireframes in Adobe Illustrator with clients before development, ensuring alignment on requirements.\n\n→ Built the first web presence for 5+ clients with optimized contact forms that drove qualified leads directly to their businesses; implemented SEO fundamentals (on-page optimization, site structure, performance) to improve organic discoverability.\n\n→ Managed complete deployment lifecycle for all projects, including domain configuration, SSL certificates, email setup, and ongoing site administration.\n\n→ Built custom PHP features for backend functionality and dynamic content integration.\n\nReact · JavaScript · HTML · CSS · PHP · Adobe Illustrator · SEO Fundamentals · Responsive Design · Cross-browser Compatibility"
+      "summary": "→ Developed fully responsive, cross-browser websites using React, JavaScript, HTML, and CSS for multiple clients, translating complex designs into clean, maintainable code.\n\n→ Designed and validated high-fidelity prototypes and wireframes in Adobe Illustrator with clients before development, ensuring alignment on requirements.\n\n→ Improved search visibility across four client landing pages by applying semantic HTML, accessibility, and web performance practices. Added contact forms that generated inbound leads.\n\n→ Managed complete deployment lifecycle for all projects, including domain configuration, SSL certificates, email setup, and ongoing site administration.\n\n→ Built custom PHP features for backend functionality and dynamic content integration.\n\nReact · JavaScript · HTML · CSS · PHP · Adobe Illustrator · SEO Fundamentals · Responsive Design · Cross-browser Compatibility"
     }
   ],
   "education": [
     {
       "institution": "Universidad del Valle",
       "url": "https://www.univalle.edu.co",
-      "area": "Information Systems Technology",
+      "area": "Computer Systems Technology",
       "studyType": "Technology",
       "startDate": "2014-02-01",
       "endDate": "2017-02-01",

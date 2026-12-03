@@ -1,5 +1,6 @@
 ---
-import Section from "../Section.astro";
+import Section from "@/components/Section.astro";
+import { HTML_EMAIL_QA } from "@/data/htmlEmailQa";
 import ExperienceIcon from "@/icons/ExperienceIcon.astro";
 
 import { work } from "@cv";
@@ -12,9 +13,14 @@ import { work } from "@cv";
       (work || []).map(({ name, startDate, endDate, position, summary }, index) => {
         const startYear = startDate ? new Date(startDate).getFullYear() : null;
         const endYear = endDate ? new Date(endDate).getFullYear() : "Present";
+        const hasEmailQaCase = name === HTML_EMAIL_QA.employer;
 
         return (
-          <li data-reveal style={`--reveal-index: ${index}`}>
+          <li
+            id={hasEmailQaCase ? HTML_EMAIL_QA.experienceAnchor : undefined}
+            data-reveal
+            style={`--reveal-index: ${index}`}
+          >
             <article>
               <header>
                 <div>
@@ -33,7 +39,22 @@ import { work } from "@cv";
               </header>
 
               <footer>
-                <p>{summary}</p>
+                {hasEmailQaCase && (
+                  <p class="case-study-point">
+                    <span aria-hidden="true">→&nbsp;</span>Built an internal JavaScript and Node.js tool that automated recurring HTML email fixes,
+                    reducing production time by approximately{" "}
+                    <strong>{HTML_EMAIL_QA.savings} per email</strong>.{" "}
+                    <a
+                      class="case-study-link"
+                      href={HTML_EMAIL_QA.path}
+                      aria-label={`Read the case study: ${HTML_EMAIL_QA.title}`}
+                      data-analytics-event="project_details_click"
+                      data-analytics-label={HTML_EMAIL_QA.title}
+                      data-analytics-location="experience"
+                    >Read the case study</a>.
+                  </p>
+                )}
+                <p class="work-summary">{summary}</p>
               </footer>
             </article>
           </li>
@@ -81,8 +102,22 @@ import { work } from "@cv";
     margin-bottom: 0.8rem;
   }
 
-  footer p {
+  .work-summary {
     white-space: pre-line;
+  }
+
+  .case-study-point {
+    margin-bottom: 1.5rem;
+  }
+
+  .case-study-link {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .case-study-link:hover {
+    color: var(--text-primary);
   }
 
   .years,
