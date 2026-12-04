@@ -37,7 +37,7 @@ const TECHNOLOGY_NAMES: Record<string, string> = {
           <article class="project">
             <header class="project-header">
               <h3 transition:name={slug ? `${slug}-title` : undefined}>{name}</h3>
-              {status && <p class="project-status">{status}</p>}
+              {status && <p class="status-label">{status}</p>}
             </header>
 
             {image && (
@@ -148,14 +148,6 @@ const TECHNOLOGY_NAMES: Record<string, string> = {
   .project-header h3 {
     color: var(--text-primary);
     font-size: 1.35rem;
-  }
-
-  .project-status {
-    border: 1px solid var(--border-divider);
-    border-radius: var(--radius-pill);
-    padding: 0.15rem 0.5rem;
-    color: var(--text-muted);
-    font-size: 0.8rem;
   }
 
   .project-media {

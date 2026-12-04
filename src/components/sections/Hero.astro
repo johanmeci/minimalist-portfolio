@@ -37,6 +37,7 @@ const printInfo = [email, linkedUrl].filter(Boolean).join(" • ");
         {
           email && (
             <a
+              class="keycap"
               href={`mailto:${email}`}
               title={`Send an email to ${name} at ${email}`}
               target="_blank"
@@ -56,6 +57,7 @@ const printInfo = [email, linkedUrl].filter(Boolean).join(" • ");
             const label = isCv ? `Download ${name}'s CV` : `Visit ${name}'s ${network} profile`;
             return (
               <a
+                class="keycap"
                 href={url}
                 title={label}
                 aria-label={label}
@@ -74,7 +76,7 @@ const printInfo = [email, linkedUrl].filter(Boolean).join(" • ");
         <ThemeIcon />
       </footer>
       <p class="cmdk-hint" data-reveal style="--reveal-index: 3">
-        Press <kbd>⌘</kbd><kbd>K</kbd> for quick actions
+        Press <kbd class="keycap">⌘</kbd><kbd class="keycap">K</kbd> for quick actions
       </p>
     </div>
     <div class="polaroid-wrap" data-reveal style="--reveal-index: 4">
@@ -240,11 +242,6 @@ const printInfo = [email, linkedUrl].filter(Boolean).join(" • ");
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: var(--text-secondary);
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-bottom-width: 2px;
-    border-radius: 4px;
   }
 
   .cmdk-hint kbd {
