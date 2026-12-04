@@ -39,7 +39,20 @@
       "url": "https://www.linkedin.com/company/takeoff-media/",
       "startDate": "2022-07-01",
       "endDate": null,
-      "summary": "→ Built reusable React components for a Next.js application using TypeScript. Content editors could configure section variants in Prismic to assemble and update landing pages themselves.\n\n→ Design and execute responsive HTML email campaigns using Stripo, Email on Acid, Braze, and Salesforce Marketing Cloud for 100,000+ subscribers, ensuring cross-client compatibility and rendering consistency.\n\n→ Contribute to Vue.js projects across the team's mixed frontend stack, ensuring performance optimization and long-term code maintainability.\n\nNext.js · React · TypeScript · Prismic · HTML Email Development · Stripo · Email on Acid · Braze · Salesforce Marketing Cloud · Vue.js · REST API"
+      "summary": "→ Built reusable React components for a Next.js application using TypeScript. Content editors could configure section variants in Prismic to assemble and update landing pages themselves.\n\n→ Design and execute responsive HTML email campaigns using Stripo, Email on Acid, Braze, and Salesforce Marketing Cloud for 100,000+ subscribers, ensuring cross-client compatibility and rendering consistency.\n\n→ Contribute to Vue.js projects across the team's mixed frontend stack, ensuring performance optimization and long-term code maintainability.",
+      "technologies": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Prismic",
+        "HTML Email Development",
+        "Stripo",
+        "Email on Acid",
+        "Braze",
+        "Salesforce Marketing Cloud",
+        "Vue.js",
+        "REST API"
+      ]
     },
     {
       "name": "Siesa",
@@ -47,14 +60,36 @@
       "url": "https://www.linkedin.com/company/siesa/",
       "startDate": "2018-10-01",
       "endDate": "2021-10-01",
-      "summary": "→ Built a company intranet serving 200+ employees with custom WordPress plugins and themes, enabling users to publish posts, view marketing announcements, create peer-to-peer announcements, and authenticate via company Active Directory, improving internal communication and reducing reliance on email.\n\n→ Built a self-service support portal for a base of 10,000+ clients using custom WordPress plugins and themes. The portal offered ticket management, real-time communication, product documentation, and live webinars, reducing inbound support calls by an estimated 40%.\n\n→ Designed MySQL database schemas to support multi-user workflows, real-time communication, and reporting across both platforms.\n\n→ Integrated REST APIs to connect WordPress with internal systems (Active Directory, ticketing backend) and external services, keeping data consistent across the organization.\n\nPHP · WordPress · MySQL · REST API · JavaScript · HTML · CSS · Active Directory Integration · Custom Themes & Plugins"
+      "summary": "→ Built a company intranet serving 200+ employees with custom WordPress plugins and themes, enabling users to publish posts, view marketing announcements, create peer-to-peer announcements, and authenticate via company Active Directory, improving internal communication and reducing reliance on email.\n\n→ Built a self-service support portal for a base of 10,000+ clients using custom WordPress plugins and themes. The portal offered ticket management, real-time communication, product documentation, and live webinars, reducing inbound support calls by an estimated 40%.\n\n→ Designed MySQL database schemas to support multi-user workflows, real-time communication, and reporting across both platforms.\n\n→ Integrated REST APIs to connect WordPress with internal systems (Active Directory, ticketing backend) and external services, keeping data consistent across the organization.",
+      "technologies": [
+        "PHP",
+        "WordPress",
+        "MySQL",
+        "REST API",
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Active Directory Integration",
+        "Custom Themes & Plugins"
+      ]
     },
     {
       "name": "GB Media Group SAS",
       "position": "Frontend Developer",
       "startDate": "2017-09-01",
       "endDate": "2018-09-01",
-      "summary": "→ Developed fully responsive, cross-browser websites using React, JavaScript, HTML, and CSS for multiple clients, translating complex designs into clean, maintainable code.\n\n→ Designed and validated high-fidelity prototypes and wireframes in Adobe Illustrator with clients before development, ensuring alignment on requirements.\n\n→ Improved search visibility across four client landing pages by applying semantic HTML, accessibility, and web performance practices. Added contact forms that generated inbound leads.\n\n→ Managed complete deployment lifecycle for all projects, including domain configuration, SSL certificates, email setup, and ongoing site administration.\n\n→ Built custom PHP features for backend functionality and dynamic content integration.\n\nReact · JavaScript · HTML · CSS · PHP · Adobe Illustrator · SEO Fundamentals · Responsive Design · Cross-browser Compatibility"
+      "summary": "→ Developed fully responsive, cross-browser websites using React, JavaScript, HTML, and CSS for multiple clients, translating complex designs into clean, maintainable code.\n\n→ Designed and validated high-fidelity prototypes and wireframes in Adobe Illustrator with clients before development, ensuring alignment on requirements.\n\n→ Improved search visibility across four client landing pages by applying semantic HTML, accessibility, and web performance practices. Added contact forms that generated inbound leads.\n\n→ Managed complete deployment lifecycle for all projects, including domain configuration, SSL certificates, email setup, and ongoing site administration.\n\n→ Built custom PHP features for backend functionality and dynamic content integration.",
+      "technologies": [
+        "React",
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "PHP",
+        "Adobe Illustrator",
+        "SEO Fundamentals",
+        "Responsive Design",
+        "Cross-browser Compatibility"
+      ]
     }
   ],
   "education": [
@@ -292,6 +327,7 @@
     },
     {
       "name": "Edpracol Website",
+      "featured": true,
       "description": "High-performance landing page for a beauty and personal care distributor, built with Astro, GSAP animations, and Prismic CMS, with a focus on Core Web Vitals.",
       "links": [
         {

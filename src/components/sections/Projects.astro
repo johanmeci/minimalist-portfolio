@@ -1,275 +1,243 @@
 ---
-import Section from "../Section.astro";
-import ProjectsIcon from "@/icons/ProjectsIcon.astro";
-import ArrowIcon from "@/icons/ArrowIcon.astro";
-
 import { projects } from "@cv";
+import Section from "@/components/Section.astro";
+import ArrowIcon from "@/icons/ArrowIcon.astro";
+import ProjectsIcon from "@/icons/ProjectsIcon.astro";
+
+const orderedProjects = [...(projects ?? [])].sort(
+  (a, b) => Number(b.featured ?? false) - Number(a.featured ?? false),
+);
+
+const TECHNOLOGY_NAMES: Record<string, string> = {
+  astro: "Astro",
+  gsap: "GSAP",
+  nextjs: "Next.js",
+  nodejs: "Node.js",
+  prismic: "Prismic",
+  react: "React",
+  resend: "Resend",
+  shadcn: "shadcn/ui",
+  supabase: "Supabase",
+  tailwind: "Tailwind CSS",
+  typescript: "TypeScript",
+};
 ---
 
-<Section title="Projects" id="projects">
+<Section title="Projects" id="projects" wide>
   <ProjectsIcon slot="icon" />
-  <ul>
-    {
-      (projects || []).map(
-        ({ url, description, links, name, image, technologies, status, slug }, index) => {
-          return (
-            <li data-reveal style={`--reveal-index: ${index % 3}`}>
-              <article>
-                <header>
-                  <h3 transition:name={slug ? `${slug}-title` : undefined}>
+  <ul class="project-list">
+    {orderedProjects.map(({ url, description, links, name, image, technologies, status, slug, featured }) => {
+      const outboundLinks = [...(links ?? [])];
+      if (url && !outboundLinks.some((link) => link.url === url)) {
+        outboundLinks.push({ url, label: "View live site" });
+      }
+
+      return (
+        <li class:list={{ featured }}>
+          <article class="project">
+            <header class="project-header">
+              <h3 transition:name={slug ? `${slug}-title` : undefined}>{name}</h3>
+              {status && <p class="project-status">{status}</p>}
+            </header>
+
+            {image && (
+              <figure class="project-media">
+                <img
+                  src={image}
+                  alt={`${name} project screenshot`}
+                  loading="lazy"
+                  transition:name={slug ? `${slug}-image` : undefined}
+                />
+              </figure>
+            )}
+
+            <p class="project-description">{description}</p>
+
+            <footer>
+              {technologies && technologies.length > 0 && (
+                <ul class="technologies" aria-label="Technologies">
+                  {technologies.map((technology) => (
+                    <li>
+                      <img
+                        src={`/assets/icons/${technology}-icon.svg`}
+                        alt=""
+                        width="16"
+                        height="16"
+                        loading="lazy"
+                      />
+                      {TECHNOLOGY_NAMES[technology] ?? technology}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {(slug || outboundLinks.length > 0) && (
+                <div class="project-links">
+                  {slug && (
                     <a
-                      href={url}
-                      title={`View project ${name}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-analytics-event="project_click"
+                      href={`/projects/${slug}/`}
+                      aria-label={`Read case study: ${name}`}
+                      data-analytics-event="project_details_click"
                       data-analytics-label={name}
-                      data-analytics-location="projects_title"
+                      data-analytics-location="projects_footer"
                     >
-                      {name}
-                      <ArrowIcon />
+                      Read case study <span aria-hidden="true"><ArrowIcon /></span>
                     </a>
-                  </h3>
-                  {image && (
-                    <img
-                      src={image}
-                      alt={`${name} project screenshot`}
-                      loading="lazy"
-                      transition:name={slug ? `${slug}-image` : undefined}
-                    />
                   )}
-                  <p>{description}</p>
-                </header>
-                <footer>
-                  <div class="container-technologies">
-                    {(technologies || []).map((technology) => {
-                      return (
-                        <span>
-                          <img
-                            src={`/assets/icons/${technology}-icon.svg`}
-                            alt={`${technology} technology icon`}
-                            width="16"
-                            height="16"
-                            loading="lazy"
-                          />
-                          {technology !== "gsap" && technology}
-                        </span>
-                      );
-                    })}
-                  </div>
-                  <div class="container-links">
-                    {(links || []).map((link) => {
-                      return (
-                        <a
-                          href={link.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          data-analytics-event="project_link_click"
-                          data-analytics-label={`${name}:${link.label}`}
-                          data-analytics-location="projects_footer"
-                        >
-                          {link.label}
-                        </a>
-                      );
-                    })}
-                    {slug && (
+                  {outboundLinks.map((link) => {
+                    const label = link.label === "Preview" ? "View live site" : link.label;
+                    return (
                       <a
-                        href={`/projects/${slug}`}
-                        class="details-link"
-                        data-analytics-event="project_details_click"
-                        data-analytics-label={name}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${label}: ${name} (opens in a new tab)`}
+                        data-analytics-event="project_link_click"
+                        data-analytics-label={`${name}:${link.label}`}
                         data-analytics-location="projects_footer"
                       >
-                        Details →
+                        {label} <span aria-hidden="true"><ArrowIcon /></span>
                       </a>
-                    )}
-                  </div>
-                  {status && <span class="status">{status}</span>}
-                </footer>
-              </article>
-            </li>
-          );
-        },
-      )
-    }
+                    );
+                  })}
+                </div>
+              )}
+            </footer>
+          </article>
+        </li>
+      );
+    })}
   </ul>
 </Section>
 
 <style>
-  ul {
+  .project-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    grid-auto-rows: 1fr;
-    gap: 1.5rem 1.25rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    border: 1px solid var(--border-frame);
+    border-radius: 0.875rem;
+    overflow: clip;
   }
 
-  article {
+  .project-list > li {
     background-color: var(--bg-primary);
-    border-radius: 10px;
-    border: 1px solid var(--border-color);
-    gap: 5px;
+    outline: 1px solid var(--border-frame);
+  }
+
+  .project-list > .featured {
+    background-color: var(--bg-secondary);
+  }
+
+  .project {
     display: flex;
     flex-direction: column;
-    padding: 16px;
+    gap: 0.875rem;
     height: 100%;
-    transition:
-      transform 180ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
-      box-shadow 180ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    padding: clamp(1rem, 3vw, 1.5rem);
   }
 
-  article:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 3px 12px hsl(214 30% 25% / 0.12);
-  }
-
-  article:active {
-    transform: translateY(-1px) scale(0.99);
-  }
-
-  :global(.dark) article {
-    border-color: var(--border-color);
-    background-color: var(--bg-primary);
-  }
-
-  :global(.dark) article:hover {
-    box-shadow: var(--card-shadow);
-  }
-
-  article header {
-    flex: 1;
-    img {
-      object-fit: cover;
-      object-position: top;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      border-radius: 4px;
-      margin-bottom: 0.5rem;
-    }
-  }
-
-  article h3 {
-    margin-bottom: 0.8rem;
-    a {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: var(--text-primary);
-      svg {
-        width: 1.1rem;
-        height: 1.1rem;
-      }
-    }
-  }
-
-  article a {
-    color: var(--text-primary);
-    transition: transform 150ms ease;
-  }
-
-  article a:active {
-    transform: scale(0.98);
-  }
-
-  article a:hover {
-    text-decoration: underline;
-  }
-
-  article p {
-    font-size: 0.85rem;
-    line-height: 1.4rem;
-    margin-bottom: 0.8rem;
-  }
-
-  article footer {
+  .project-header {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem;
-    font-size: 0.7rem;
-    position: relative;
-    .status {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      padding-left: 0.5rem;
-      &::after {
-        content: "";
-        width: 5px;
-        height: 5px;
-        border-radius: 50%;
-        background-color: var(--accent-color);
-        position: absolute;
-        top: 45%;
-        left: 0;
-        transform: translateY(-45%);
-      }
-    }
-  }
-
-  article footer a {
-    border-radius: 6px;
-    background-color: var(--chip-soft-bg);
-    color: var(--chip-soft-text);
-    font-size: 0.7rem;
-    font-weight: 500;
-    padding: 0.25rem 0.65rem;
-    text-decoration: none;
-  }
-
-  article footer a:hover {
-    background-color: color-mix(in srgb, var(--chip-soft-bg), var(--chip-soft-text) 12%);
-  }
-
-  article footer a.details-link {
-    background-color: color-mix(in srgb, var(--accent-color) 12%, transparent);
-    color: var(--accent-color);
-    border: 1px solid color-mix(in srgb, var(--accent-color) 35%, transparent);
-  }
-
-  article footer .container-technologies,
-  article footer .container-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    width: 100%;
-  }
-
-  article footer .container-technologies {
     align-items: center;
-    gap: 0.5rem;
-    span {
-      display: flex;
-      align-items: center;
-      gap: 0.25rem;
-      line-height: 1;
-      text-transform: capitalize;
-      font-size: 0.7rem;
-      border: 1px solid color-mix(in srgb, var(--chip-bg), transparent 60%);
-      padding: 0.3rem 0.4rem;
-      height: 1.6rem;
-      border-radius: 0.25rem;
-      background-color: var(--chip-bg);
-      color: var(--chip-text);
-    }
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
+    min-height: 1.75rem;
   }
 
-  article footer .container-links {
-    margin-top: 1rem;
-    justify-content: flex-end;
+  .project-header h3 {
+    color: var(--text-primary);
+    font-size: 1.35rem;
+  }
+
+  .project-status {
+    border: 1px solid var(--border-divider);
+    border-radius: var(--radius-pill);
+    padding: 0.15rem 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+
+  .project-media {
+    overflow: hidden;
+    border: 1px solid var(--border-divider);
+    border-radius: 0.5rem;
+    background: var(--bg-secondary);
+  }
+
+  .project-media img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .project-description {
+    font-size: 0.9rem;
+  }
+
+  footer {
+    display: grid;
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-divider);
+  }
+
+  .technologies,
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.625rem;
+  }
+
+  .technologies li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+  }
+
+  .project-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 0.3rem;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .project-links a:hover,
+  .project-links a:focus-visible {
+    text-decoration-color: var(--accent-color);
+  }
+
+  .project-links span {
+    display: inline-flex;
+    color: inherit;
+  }
+
+  .project-links :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  @media (max-width: 640px), print {
+    .project-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
   @media print {
-    article {
-      header {
-        img {
-          display: none;
-        }
-      }
-      footer {
-        .container-links {
-          display: none;
-        }
-      }
+    .project-list > li {
+      break-inside: avoid;
+    }
+
+    .project-media,
+    .project-links {
+      display: none;
     }
   }
 </style>

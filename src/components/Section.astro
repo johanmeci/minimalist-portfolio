@@ -1,8 +1,14 @@
 ---
-const { title, id } = Astro.props;
+interface Props {
+  title?: string;
+  id?: string;
+  wide?: boolean;
+}
+
+const { title, id, wide = false } = Astro.props;
 ---
 
-<section id={id}>
+<section id={id} class:list={{ wide }}>
   <header class="section-header" data-reveal>
     <div class="icon-container"><slot name="icon" /></div>
     {title && <h2>{title}</h2>}
@@ -20,12 +26,12 @@ const { title, id } = Astro.props;
     position: relative;
   }
 
-  :global(.dark) section {
-    border-bottom-color: #3c4144;
+  section.wide {
+    max-width: var(--portfolio-wide, 60rem);
   }
 
-  section:nth-child(1) {
-    padding-top: 0;
+  section[id] {
+    scroll-margin-top: 1rem;
   }
 
   .section-header {

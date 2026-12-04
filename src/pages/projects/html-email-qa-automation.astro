@@ -98,15 +98,24 @@ import "@/styles/global.css";
   .comparison {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-    margin: 0 0 0.75rem;
+    margin: 0 0 1rem;
+    overflow: hidden;
+    border: 1px solid var(--border-frame);
+    border-radius: 0.875rem;
+    background: var(--bg-primary);
   }
 
   .comparison div {
-    padding: 1rem;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-    background: var(--bg-primary);
+    padding: clamp(1rem, 4vw, 1.5rem);
+  }
+
+  .comparison div + div {
+    border-inline-start: 1px solid var(--border-divider);
+    background: color-mix(in srgb, var(--accent-color) 7%, var(--bg-primary));
+  }
+
+  .comparison dt {
+    color: var(--text-secondary);
   }
 
   .comparison dd,
@@ -118,7 +127,7 @@ import "@/styles/global.css";
   }
 
   .comparison .duration {
-    margin-bottom: 0.25rem;
+    margin: 0.25rem 0 0.5rem;
     color: var(--text-primary);
     font-size: 1.75rem;
     font-weight: 700;
@@ -141,6 +150,11 @@ import "@/styles/global.css";
 
     .comparison {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .comparison div + div {
+      border-inline-start: 0;
+      border-top: 1px solid var(--border-divider);
     }
   }
 </style>

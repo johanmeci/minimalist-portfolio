@@ -14,26 +14,29 @@ import "@/styles/global.css";
 <Layout title="Johan Meneses | Frontend Engineer — React & Next.js">
 	<main id="main-content">
 		<Hero />
-		<About />
-		<Experience />
-		<Projects />
-		<Education />
-		<Skills />
+		<div class="portfolio-content">
+			<About />
+			<Experience />
+			<Projects />
+			<Education />
+			<Skills />
+		</div>
 	</main>
 	<KeyboardManager />
 </Layout>
 
 <style>
-	main {
-		padding: 4rem;
+	.portfolio-content {
+		--portfolio-wide: 60rem;
+		padding: 0 4rem 4rem;
 		margin: auto;
 		width: 100%;
 		max-width: 1200px;
 	}
 
 	@media (max-width: 768px) {
-		main {
-			padding: 3.5rem 1.5rem 2rem 1.5rem;
+		.portfolio-content {
+			padding: 0 1.5rem 2rem;
 		}
 	}
 </style>

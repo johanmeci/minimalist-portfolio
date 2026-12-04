@@ -28,7 +28,8 @@ export const workSchema = z.object({
   url: z.string().url().optional(),
   startDate: z.string().nullable().optional(),
   endDate: z.string().nullable().optional(),
-  summary: z.string().optional()
+  summary: z.string().optional(),
+  technologies: z.array(z.string()).optional()
 });
 
 export const educationSchema = z.object({
@@ -68,6 +69,7 @@ export const projectSchema = z.object({
   })).optional(),
   url: z.string().url().optional(),
   image: z.string().optional(),
+  featured: z.boolean().optional(),
   status: z.string().optional(),
   technologies: z.array(z.string()).optional(),
   slug: z.string().optional()

@@ -76,12 +76,12 @@ Guidelines:
 
 ### Background
 
-The site uses a subtle technical grid overlay from `body::before` and `html`.
+The home hero uses an edge-to-edge dot pattern that fades before About. The rest of the page uses a flat surface.
 
 Guidelines:
 
-- Keep this background visible
-- New pages should not replace it with flat fills or large gradients
+- Keep the dot pattern within the hero
+- Use warm neutrals for reading surfaces and terracotta for accents
 - If a special section needs visual emphasis, do it with layout, border, shadow, or spacing first
 
 ## Layout Rules

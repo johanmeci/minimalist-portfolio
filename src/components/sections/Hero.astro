@@ -1,6 +1,5 @@
 ---
 import { basics } from "@cv";
-import Section from "@/components/Section.astro";
 import WorldMap from "@/icons/WorldMap.astro";
 import Mail from "@/icons/Mail.astro";
 import GitHub from "@/icons/GitHub.astro";
@@ -23,10 +22,10 @@ const linkedUrl = linkedInfo?.url;
 const printInfo = [email, linkedUrl].filter(Boolean).join(" • ");
 ---
 
-<Section>
+<section class="hero" aria-labelledby="portfolio-name">
   <div class="container">
     <div class="info">
-      <h1 data-reveal>{name}</h1>
+      <h1 id="portfolio-name" data-reveal>{name}</h1>
       <span class="location" data-reveal style="--reveal-index: 1">
         <WorldMap />
         {region}
@@ -53,18 +52,17 @@ const printInfo = [email, linkedUrl].filter(Boolean).join(" • ");
         {
           profiles.map(({ network, url }) => {
             const Icon = SOCIAL_ICONS[network];
+            const isCv = network === "CV";
+            const label = isCv ? `Download ${name}'s CV` : `Visit ${name}'s ${network} profile`;
             return (
               <a
                 href={url}
-                title={
-                  network === "CV"
-                    ? `Download ${name}'s CV`
-                    : `Visit ${name}'s ${network} profile`
-                }
+                title={label}
+                aria-label={label}
                 target="_blank"
                 rel="noopener noreferrer"
-                download={network === "CV" ? `Johan_Meneses_CV_Frontend_Engineer.pdf` : undefined}
-                data-analytics-event={network === "CV" ? "cv_download_click" : "social_click"}
+                download={isCv || undefined}
+                data-analytics-event={isCv ? "cv_download_click" : "social_click"}
                 data-analytics-label={network.toLowerCase()}
                 data-analytics-location="hero"
               >
@@ -91,15 +89,41 @@ const printInfo = [email, linkedUrl].filter(Boolean).join(" • ");
       </figure>
     </div>
   </div>
-</Section>
+</section>
 
 <style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    min-height: clamp(22rem, 36vw, 28rem);
+    padding-block: clamp(2rem, 5vw, 4rem) clamp(2.5rem, 7vw, 5rem);
+  }
+
+  .hero::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: "";
+    background-image: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--text-muted) 42%, transparent) 0.85px,
+      transparent 1.2px
+    );
+    background-size: 19px 19px;
+    mask-image: linear-gradient(to bottom, #000 0%, #000 18%, #000b 48%, #0005 76%, transparent 100%);
+    pointer-events: none;
+  }
+
   .container {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
     padding: 0 1rem;
+    width: min(100%, 43.75rem);
+    margin-inline: auto;
   }
 
   .info {
@@ -131,11 +155,8 @@ const printInfo = [email, linkedUrl].filter(Boolean).join(" • ");
     width: 14px;
     height: 14px;
     border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%,
-      hsl(0 80% 68%),
-      hsl(0 70% 48%) 55%,
-      hsl(0 75% 38%));
-    box-shadow: 0 2px 3px hsl(214 30% 20% / 0.35);
+    background: var(--accent-color);
+    box-shadow: 0 2px 4px #44261740;
     transform: translateX(-50%);
     z-index: 1;
   }
@@ -143,9 +164,9 @@ const printInfo = [email, linkedUrl].filter(Boolean).join(" • ");
   .profile-image {
     margin: 0;
     padding: .5rem .5rem 1.5rem .5rem;
-    background-color: white;
-    border: 1px solid var(--border-color);
-    box-shadow: 0 3px 8px hsl(214 30% 20% / 0.18);
+    background-color: var(--bg-secondary-light);
+    border: 1px solid var(--border-color-light);
+    box-shadow: 0 4px 10px #2d1c2333;
     transform: rotate(-3deg);
     transform-origin: 50% 0;
     animation: polaroid-swing-back 1.1s ease-in-out forwards;
@@ -206,31 +227,32 @@ const printInfo = [email, linkedUrl].filter(Boolean).join(" • ");
   }
 
   .cmdk-hint {
-    position: absolute;
-    bottom: 10px;
-    left: 2px;
     display: flex;
     align-items: center;
     gap: 0.35rem;
-    margin-top: 1.25rem;
+    margin-top: 0.5rem;
     color: var(--text-muted);
     font-size: 0.8rem;
   }
 
-  .cmdk-hint kbd {
+  .cmdk-hint kbd,
+  .social-links > :global(:is(a, button)) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 1.4rem;
-    height: 1.4rem;
-    padding: 0 0.3rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
     color: var(--text-secondary);
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
     border-bottom-width: 2px;
     border-radius: 4px;
+  }
+
+  .cmdk-hint kbd {
+    min-width: 1.4rem;
+    height: 1.4rem;
+    padding: 0 0.3rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
   }
 
   @media (max-width: 768px) {
@@ -239,31 +261,36 @@ const printInfo = [email, linkedUrl].filter(Boolean).join(" • ");
     }
   }
 
-  .social-links a {
-    color: var(--chip-text);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid var(--border-color);
-    background-color: var(--chip-bg);
+  .social-links > :global(:is(a, button)) {
     padding: 4px;
     height: 32px;
     width: 32px;
-    border-radius: 6px;
-    transition: all 0.2s ease;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
-  .social-links a:hover {
+  .social-links > :global(:is(a, button):hover) {
+    color: var(--text-secondary);
     transform: translateY(-3px);
     box-shadow: var(--card-shadow);
     text-decoration: none;
   }
 
-  .social-links a:active {
+  .social-links > :global(:is(a, button):focus-visible) {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+  }
+
+  .social-links > :global(:is(a, button):active) {
     transform: translateY(-1px) scale(0.96);
   }
 
   @media screen and (max-width: 768px) {
+    .hero {
+      min-height: 0;
+      padding-block: 2rem 2.75rem;
+    }
+
     .container {
       flex-direction: column;
     }
@@ -291,6 +318,15 @@ const printInfo = [email, linkedUrl].filter(Boolean).join(" • ");
   }
 
   @media print {
+    .hero {
+      min-height: 0;
+      padding-block: 0 1.5rem;
+    }
+
+    .hero::before {
+      display: none;
+    }
+
     .info {
       padding-right: 0;
     }
