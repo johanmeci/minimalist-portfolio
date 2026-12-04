@@ -2,13 +2,12 @@
 interface Props {
   title?: string;
   id?: string;
-  wide?: boolean;
 }
 
-const { title, id, wide = false } = Astro.props;
+const { title, id } = Astro.props;
 ---
 
-<section id={id} class:list={{ wide }}>
+<section id={id}>
   <header class="section-header" data-reveal>
     <div class="icon-container"><slot name="icon" /></div>
     {title && <h2>{title}</h2>}
@@ -24,10 +23,6 @@ const { title, id, wide = false } = Astro.props;
     padding-bottom: 4rem;
     border-bottom: 1px solid var(--border-color);
     position: relative;
-  }
-
-  section.wide {
-    max-width: var(--portfolio-wide, 60rem);
   }
 
   section[id] {

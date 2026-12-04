@@ -23,17 +23,18 @@ const TECHNOLOGY_NAMES: Record<string, string> = {
 };
 ---
 
-<Section title="Projects" id="projects" wide>
+<Section title="Projects" id="projects">
   <ProjectsIcon slot="icon" />
   <ul class="project-list">
-    {orderedProjects.map(({ url, description, links, name, image, technologies, status, slug, featured }) => {
+    {orderedProjects.map(({ url, description, links, name, image, technologies = [], status, slug }) => {
       const outboundLinks = [...(links ?? [])];
       if (url && !outboundLinks.some((link) => link.url === url)) {
         outboundLinks.push({ url, label: "View live site" });
       }
+      const hasLinks = Boolean(slug) || outboundLinks.length > 0;
 
       return (
-        <li class:list={{ featured }}>
+        <li>
           <article class="project">
             <header class="project-header">
               <h3 transition:name={slug ? `${slug}-title` : undefined}>{name}</h3>
@@ -41,11 +42,12 @@ const TECHNOLOGY_NAMES: Record<string, string> = {
             </header>
 
             {image && (
-              <figure class="project-media">
+              <figure class="project-preview">
                 <img
                   src={image}
                   alt={`${name} project screenshot`}
                   loading="lazy"
+                  decoding="async"
                   transition:name={slug ? `${slug}-image` : undefined}
                 />
               </figure>
@@ -53,55 +55,48 @@ const TECHNOLOGY_NAMES: Record<string, string> = {
 
             <p class="project-description">{description}</p>
 
-            <footer>
-              {technologies && technologies.length > 0 && (
-                <ul class="technologies" aria-label="Technologies">
-                  {technologies.map((technology) => (
-                    <li>
-                      <img
-                        src={`/assets/icons/${technology}-icon.svg`}
-                        alt=""
-                        width="16"
-                        height="16"
-                        loading="lazy"
-                      />
-                      {TECHNOLOGY_NAMES[technology] ?? technology}
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {(slug || outboundLinks.length > 0) && (
-                <div class="project-links">
-                  {slug && (
-                    <a
-                      href={`/projects/${slug}/`}
-                      aria-label={`Read case study: ${name}`}
-                      data-analytics-event="project_details_click"
-                      data-analytics-label={name}
-                      data-analytics-location="projects_footer"
-                    >
-                      Read case study <span aria-hidden="true"><ArrowIcon /></span>
-                    </a>
-                  )}
-                  {outboundLinks.map((link) => {
-                    const label = link.label === "Preview" ? "View live site" : link.label;
-                    return (
+            {(technologies.length > 0 || hasLinks) && (
+              <footer class="project-footer">
+                {technologies.length > 0 && (
+                  <ul class="technologies" aria-label="Technologies">
+                    {technologies.map((technology) => (
+                      <li>{TECHNOLOGY_NAMES[technology] ?? technology}</li>
+                    ))}
+                  </ul>
+                )}
+                {hasLinks && (
+                  <div class="project-links">
+                    {slug && (
                       <a
-                        href={link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${label}: ${name} (opens in a new tab)`}
-                        data-analytics-event="project_link_click"
-                        data-analytics-label={`${name}:${link.label}`}
+                        href={`/projects/${slug}/`}
+                        aria-label={`Read case study: ${name}`}
+                        data-analytics-event="project_details_click"
+                        data-analytics-label={name}
                         data-analytics-location="projects_footer"
                       >
-                        {label} <span aria-hidden="true"><ArrowIcon /></span>
+                        Read case study <span aria-hidden="true"><ArrowIcon /></span>
                       </a>
-                    );
-                  })}
-                </div>
-              )}
-            </footer>
+                    )}
+                    {outboundLinks.map((link) => {
+                      const label = link.label === "Preview" ? "View live site" : link.label;
+                      return (
+                        <a
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${label}: ${name} (opens in a new tab)`}
+                          data-analytics-event="project_link_click"
+                          data-analytics-label={`${name}:${link.label}`}
+                          data-analytics-location="projects_footer"
+                        >
+                          {label} <span aria-hidden="true"><ArrowIcon /></span>
+                        </a>
+                      );
+                    })}
+                  </div>
+                )}
+              </footer>
+            )}
           </article>
         </li>
       );
@@ -111,29 +106,25 @@ const TECHNOLOGY_NAMES: Record<string, string> = {
 
 <style>
   .project-list {
+    --project-surface: var(--bg-primary);
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1px;
-    border: 1px solid var(--border-frame);
-    border-radius: 0.875rem;
-    overflow: clip;
+    gap: 1rem;
   }
 
-  .project-list > li {
-    background-color: var(--bg-primary);
-    outline: 1px solid var(--border-frame);
-  }
-
-  .project-list > .featured {
-    background-color: var(--bg-secondary);
+  :global(html.dark) .project-list {
+    --project-surface: var(--bg-secondary);
   }
 
   .project {
     display: flex;
     flex-direction: column;
-    gap: 0.875rem;
+    gap: 0.625rem;
     height: 100%;
-    padding: clamp(1rem, 3vw, 1.5rem);
+    padding: 1.125rem clamp(1rem, 3vw, 1.25rem) 0.5rem;
+    border: 1px solid var(--border-frame);
+    border-radius: 1.125rem;
+    background-color: var(--project-surface);
   }
 
   .project-header {
@@ -150,44 +141,54 @@ const TECHNOLOGY_NAMES: Record<string, string> = {
     font-size: 1.35rem;
   }
 
-  .project-media {
+  .project-preview {
+    aspect-ratio: 5 / 2;
     overflow: hidden;
     border: 1px solid var(--border-divider);
-    border-radius: 0.5rem;
-    background: var(--bg-secondary);
+    border-radius: 0.625rem;
+    background-color: var(--bg-secondary);
   }
 
-  .project-media img {
+  .project-preview img {
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 9;
+    height: 100%;
     object-fit: cover;
+    /* Frame the interface inside the original screenshot's decorative background. */
+    transform: scale(1.24);
   }
 
   .project-description {
     font-size: 0.9rem;
   }
 
-  footer {
+  .project-footer {
     display: grid;
+    gap: 0.625rem;
     margin-top: auto;
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--border-divider);
   }
 
-  .technologies,
+  .technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  .technologies li {
+    padding: 0.15rem 0.5rem;
+    border: 1px solid var(--border-divider);
+    border-radius: var(--radius-pill);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
   .project-links {
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem 0.625rem;
-  }
-
-  .technologies li {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    color: var(--text-secondary);
-    font-size: 0.8rem;
+    border-top: 1px dashed var(--border-divider);
   }
 
   .project-links a {
@@ -195,7 +196,7 @@ const TECHNOLOGY_NAMES: Record<string, string> = {
     align-items: center;
     min-height: 44px;
     gap: 0.3rem;
-    color: var(--text-primary);
+    color: var(--accent-color);
     font-size: 0.9rem;
     text-decoration: underline;
     text-underline-offset: 0.2em;
@@ -203,7 +204,7 @@ const TECHNOLOGY_NAMES: Record<string, string> = {
 
   .project-links a:hover,
   .project-links a:focus-visible {
-    text-decoration-color: var(--accent-color);
+    color: var(--text-primary);
   }
 
   .project-links span {
@@ -222,12 +223,18 @@ const TECHNOLOGY_NAMES: Record<string, string> = {
     }
   }
 
+  @media (max-width: 640px) {
+    .project-preview {
+      aspect-ratio: 11 / 5;
+    }
+  }
+
   @media print {
     .project-list > li {
       break-inside: avoid;
     }
 
-    .project-media,
+    .project-preview,
     .project-links {
       display: none;
     }
