@@ -7,7 +7,7 @@ import LinkedIn from "@/icons/LinkedIn.astro";
 import CV from "@/icons/CV.astro";
 import ThemeIcon from "../ThemeIcon.astro";
 
-const { name, location, profiles, email } = basics;
+const { name, label: role, location, profiles, email } = basics;
 const { region } = location;
 
 const SOCIAL_ICONS: Record<string, any> = {
@@ -26,14 +26,15 @@ const printInfo = [email, linkedUrl].filter(Boolean).join(" • ");
   <div class="container">
     <div class="info">
       <h1 id="portfolio-name" data-reveal>{name}</h1>
-      <span class="location" data-reveal style="--reveal-index: 1">
+      <p class="role" data-reveal style="--reveal-index: 1">{role}</p>
+      <span class="location" data-reveal style="--reveal-index: 2">
         <WorldMap />
         {region}
       </span>
       <footer class="print">
         {printInfo}
       </footer>
-      <footer class="social-links" data-reveal style="--reveal-index: 2">
+      <footer class="social-links" data-reveal style="--reveal-index: 3">
         {
           email && (
             <a
@@ -75,11 +76,11 @@ const printInfo = [email, linkedUrl].filter(Boolean).join(" • ");
         }
         <ThemeIcon />
       </footer>
-      <p class="cmdk-hint" data-reveal style="--reveal-index: 3">
+      <p class="cmdk-hint" data-reveal style="--reveal-index: 4">
         Press <kbd class="keycap">⌘</kbd><kbd class="keycap">K</kbd> for quick actions
       </p>
     </div>
-    <div class="polaroid-wrap" data-reveal style="--reveal-index: 4">
+    <div class="polaroid-wrap" data-reveal style="--reveal-index: 5">
       <figure class="profile-image">
         <img
           src="/assets/johan_profile.jpg"
@@ -143,6 +144,11 @@ const printInfo = [email, linkedUrl].filter(Boolean).join(" • ");
     letter-spacing: -0.03em;
     font-weight: 700;
     text-wrap: balance;
+  }
+
+  .role {
+    font-size: 1.2rem;
+    line-height: 1.3;
   }
 
   .polaroid-wrap {
