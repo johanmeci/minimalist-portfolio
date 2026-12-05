@@ -1,23 +1,20 @@
 ---
+import CaseHeader from "@/components/CaseHeader.astro";
 import { HTML_EMAIL_QA } from "@/data/htmlEmailQa";
 import Layout from "@/layouts/Layout.astro";
 import "@/styles/global.css";
 ---
 
 <Layout title={`${HTML_EMAIL_QA.title} — Johan Meneses`} description={HTML_EMAIL_QA.summary} article>
-  <main id="main-content">
-    <a class="back-link" href={`/#${HTML_EMAIL_QA.experienceAnchor}`} data-astro-reload>
-      <span aria-hidden="true">←</span> Back to {HTML_EMAIL_QA.employer}
-    </a>
-
+  <main class="case-page" id="main-content">
     <article>
-      <header>
+      <CaseHeader backHref={`/#${HTML_EMAIL_QA.experienceAnchor}`} backLabel={`Back to ${HTML_EMAIL_QA.employer}`}>
         <p>{HTML_EMAIL_QA.employer} · Internal tool</p>
         <h1>{HTML_EMAIL_QA.title}</h1>
         <p>{HTML_EMAIL_QA.summary}</p>
-      </header>
+      </CaseHeader>
 
-      <section data-reveal>
+      <section class="case-column" data-reveal>
         <h2>Before and after</h2>
         <dl class="comparison">
           <div>
@@ -34,7 +31,7 @@ import "@/styles/global.css";
         <p>Approximate production time per email. The estimated savings ranged from {HTML_EMAIL_QA.savings}, depending on the email.</p>
       </section>
 
-      <section data-reveal>
+      <section class="case-column" data-reveal>
         <h2>How the tool works</h2>
         <ol class="workflow">
           <li>Upload the HTML and preview the email.</li>
@@ -44,7 +41,7 @@ import "@/styles/global.css";
         </ol>
       </section>
 
-      <section data-reveal>
+      <section class="case-column" data-reveal>
         <h2>Why I used rules</h2>
         <p>
           I used deterministic rules for the HTML changes so the same input and rule set produce the same result. I integrated a Claude Skill to make the workflow easier to use.
@@ -58,23 +55,6 @@ import "@/styles/global.css";
 </Layout>
 
 <style>
-  main {
-    width: min(100%, 800px);
-    margin-inline: auto;
-    padding: 3.5rem 3rem;
-  }
-
-  .back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    min-height: 44px;
-    margin-bottom: 1.5rem;
-    color: var(--text-primary);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-
   h1 {
     margin: 0.5rem 0 0.75rem;
     color: var(--text-primary);
@@ -144,10 +124,6 @@ import "@/styles/global.css";
   }
 
   @media (max-width: 560px) {
-    main {
-      padding: 2rem 1.5rem;
-    }
-
     .comparison {
       grid-template-columns: minmax(0, 1fr);
     }
