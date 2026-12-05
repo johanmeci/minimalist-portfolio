@@ -22,7 +22,7 @@ const linkedUrl = linkedInfo?.url;
 const printInfo = [email, linkedUrl].filter(Boolean).join(" • ");
 ---
 
-<section class="hero" aria-labelledby="portfolio-name">
+<section class="hero dotted-hero" aria-labelledby="portfolio-name">
   <div class="container">
     <div class="info">
       <h1 id="portfolio-name" data-reveal>{name}</h1>
@@ -96,27 +96,10 @@ const printInfo = [email, linkedUrl].filter(Boolean).join(" • ");
 
 <style>
   .hero {
-    position: relative;
-    isolation: isolate;
     display: grid;
     align-items: center;
     min-height: clamp(22rem, 36vw, 28rem);
     padding-block: clamp(2rem, 5vw, 4rem) clamp(2.5rem, 7vw, 5rem);
-  }
-
-  .hero::before {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    content: "";
-    background-image: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--text-muted) 42%, transparent) 0.85px,
-      transparent 1.2px
-    );
-    background-size: 19px 19px;
-    mask-image: linear-gradient(to bottom, #000 0%, #000 18%, #000b 48%, #0005 76%, transparent 100%);
-    pointer-events: none;
   }
 
   .container {
@@ -324,10 +307,6 @@ const printInfo = [email, linkedUrl].filter(Boolean).join(" • ");
     .hero {
       min-height: 0;
       padding-block: 0 1.5rem;
-    }
-
-    .hero::before {
-      display: none;
     }
 
     .info {

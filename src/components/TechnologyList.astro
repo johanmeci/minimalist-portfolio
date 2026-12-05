@@ -1,0 +1,43 @@
+---
+interface Props {
+  technologies: string[];
+}
+
+const { technologies } = Astro.props;
+
+const TECHNOLOGY_NAMES: Record<string, string> = {
+  astro: "Astro",
+  gsap: "GSAP",
+  nextjs: "Next.js",
+  nodejs: "Node.js",
+  prismic: "Prismic",
+  react: "React",
+  resend: "Resend",
+  shadcn: "shadcn/ui",
+  supabase: "Supabase",
+  tailwind: "Tailwind CSS",
+  typescript: "TypeScript",
+};
+---
+
+<ul class="technologies" aria-label="Technologies" role="list">
+  {technologies.map((technology) => <li>{TECHNOLOGY_NAMES[technology] ?? technology}</li>)}
+</ul>
+
+<style>
+  .technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  li {
+    padding: 0.15rem 0.5rem;
+    border: 1px solid var(--border-divider);
+    border-radius: var(--radius-pill);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+</style>

@@ -1,0 +1,50 @@
+---
+interface Props {
+  backHref: string;
+  backLabel: string;
+}
+
+const { backHref, backLabel } = Astro.props;
+---
+
+<header class="case-hero dotted-hero">
+  <div class="case-column">
+    <a href={backHref} class="back-link" id="back-link" data-astro-reload>
+      <span aria-hidden="true">←</span>
+      <span class="back-link-label">{backLabel}</span>
+    </a>
+    <slot />
+  </div>
+</header>
+
+<style>
+  .case-hero {
+    padding-top: clamp(1.5rem, 5vw, 3.5rem);
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 44px;
+    margin-bottom: 1.25rem;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+
+  .back-link-label {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  @media print {
+    .case-hero {
+      padding: 0;
+    }
+
+    .back-link {
+      display: none;
+    }
+  }
+</style>

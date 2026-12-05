@@ -5,22 +5,24 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  imageAlt?: string;
   article?: boolean;
   canonical?: string;
 }
 
 const { name, label } = basics;
+const portrait = "/assets/johan_profile.jpg";
 const {
   title = `${name} | ${label} — React & Next.js`,
   description = `${label} specializing in React, Next.js, and TypeScript. View my portfolio with projects in WordPress, Vue.js, and email development.`,
-  image = "/assets/johan_profile.jpg",
+  image = portrait,
+  imageAlt = `${name}, ${label}`,
   article = false,
   canonical = Astro.url.href,
 } = Astro.props;
 
 const siteUrl = Astro.site || "https://johanmeneses.dev";
 const fullImageUrl = new URL(image, siteUrl).href;
-const imageAlt = `${name}, ${label}`;
 
 // Structured Data for Person/Professional
 const structuredData = {
@@ -29,7 +31,7 @@ const structuredData = {
   name,
   jobTitle: label,
   url: siteUrl,
-  image: fullImageUrl,
+  image: new URL(portrait, siteUrl).href,
   sameAs: [
     "https://github.com/johanmeci",
     "https://linkedin.com/in/johan-meneses",

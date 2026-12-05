@@ -53,6 +53,35 @@ body {
   transition: var(--transition-theme);
 }
 
+.dotted-hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.dotted-hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--text-muted) 42%, transparent) 0.85px,
+    transparent 1.2px
+  );
+  background-size: 19px 19px;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 18%, #000b 48%, #0005 76%, transparent 100%);
+  pointer-events: none;
+}
+
+.case-page {
+  padding-bottom: 4rem;
+}
+
+.case-column {
+  width: min(100% - 3rem, 700px);
+  margin-inline: auto;
+}
+
 .keycap {
   color: var(--text-secondary);
   background-color: var(--bg-secondary);
@@ -188,6 +217,18 @@ ninja-keys {
 
 /* Print improvements */
 @media print {
+  .dotted-hero::before {
+    display: none;
+  }
+
+  .case-page {
+    padding: 0;
+  }
+
+  .case-column {
+    width: 100%;
+  }
+
   body {
     background: white;
     color: black;

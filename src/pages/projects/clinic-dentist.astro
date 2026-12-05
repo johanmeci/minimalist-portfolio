@@ -1,377 +1,200 @@
 ---
+import CaseHeader from "@/components/CaseHeader.astro";
+import TechnologyList from "@/components/TechnologyList.astro";
+import data from "@/data/clinic-dentist.json";
 import Layout from "@/layouts/Layout.astro";
 import "@/styles/global.css";
-import data from "@/data/clinic-dentist.json";
+
+const bookingPreview = data.sections[0].evidence;
 ---
 
 <Layout
   title={`${data.name} — Johan Meneses`}
-  description={data.tagline}
+  description={data.summary}
+  image={bookingPreview?.src}
+  imageAlt={bookingPreview?.alt}
+  article
 >
-  <main id="main-content">
-    <a href="/" class="back-link" id="back-link">← Back</a>
-
-    <header class="hero">
-      <img
-        src="/assets/projects/clinic_dentist_project.jpeg"
-        alt="Clinic Dentist project screenshot"
-        class="hero-image"
-        loading="eager"
-        transition:name="clinic-dentist-image"
-      />
-      <div class="hero-meta">
-        <span class="status-badge">{data.status}</span>
-      </div>
-      <h1 transition:name="clinic-dentist-title">{data.name}</h1>
-      <p class="tagline">{data.tagline}</p>
-      <div class="tech-stack">
-        {data.technologies.map((tech) => (
-          <span class="tech-pill">
-            <img
-              src={`/assets/icons/${tech}-icon.svg`}
-              alt={`${tech} icon`}
-              width="14"
-              height="14"
-              loading="lazy"
-            />
-            {tech}
-          </span>
-        ))}
-      </div>
-    </header>
-
-    <section class="content-section" data-reveal>
-      <h2>About this project</h2>
-      <p>{data.description}</p>
-    </section>
-
-    <section class="content-section" data-reveal>
-      <h2>Key highlights</h2>
-      <div class="highlights-grid">
-        {data.highlights.map((highlight) => (
-          <div class="highlight-card">
-            <h3>{highlight.title}</h3>
-            <p>{highlight.description}</p>
+  <main class="case-page" id="main-content">
+    <article>
+      <CaseHeader backHref="/#projects" backLabel="Back to projects">
+        <div class="case-intro">
+          <div class="title-row" data-reveal>
+            <h1>{data.name}</h1>
+            <span class="status-label">{data.status}</span>
           </div>
-        ))}
-      </div>
-    </section>
+          <p class="lead" data-reveal style="--reveal-index: 1">{data.summary}</p>
+          <div data-reveal style="--reveal-index: 2">
+            <TechnologyList technologies={data.technologies} />
+          </div>
+        </div>
+      </CaseHeader>
 
-    <section class="content-section" data-reveal>
-      <h2>Challenges &amp; solutions</h2>
-      <div class="challenges-list">
-        {data.challenges.map((challenge) => (
-          <div class="challenge-card">
-            <h3>{challenge.title}</h3>
-            <div class="problem-block">
-              <span class="block-label">Problem</span>
-              <p>{challenge.problem}</p>
-            </div>
-            <div class="solution-block">
-              <span class="block-label">Solution</span>
-              <p>{challenge.solution}</p>
-            </div>
-            {challenge.image && (
+      {data.sections.map(({ id, title, description, evidence, decisions }) => (
+        <section class="case-section case-column" id={id} aria-labelledby={`${id}-title`} data-reveal>
+          <h2 id={`${id}-title`}>{title}</h2>
+          <p>{description}</p>
+
+          {evidence && (
+            <figure class="evidence">
+              <figcaption>
+                <span>{evidence.label} · Fictional data</span>
+                <a
+                  href={evidence.src}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View full-size image: ${evidence.label} (opens in a new tab)`}
+                >
+                  View full size <span aria-hidden="true">↗</span>
+                </a>
+              </figcaption>
               <img
-                src={challenge.image}
-                alt={`${challenge.title} screenshot`}
-                class="challenge-image"
-                loading="lazy"
+                src={evidence.src}
+                alt={evidence.alt}
+                width={evidence.width}
+                height={evidence.height}
+                loading={id === "scheduling" ? "eager" : "lazy"}
+                decoding="async"
               />
-            )}
-          </div>
-        ))}
-      </div>
-    </section>
+            </figure>
+          )}
+
+          {decisions && (
+            <dl class="decisions">
+              {decisions.map(({ title, description }) => (
+                <div>
+                  <dt>{title}</dt>
+                  <dd>{description}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </section>
+      ))}
+    </article>
   </main>
 </Layout>
 
 <style>
-  main {
-    padding: 4rem;
-    margin: auto;
-    width: 100%;
-    max-width: 800px;
-  }
-
-  .back-link {
-    display: inline-block;
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    text-decoration: none;
-    margin-bottom: 2rem;
-    transition: color 180ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  }
-
-  .back-link:hover {
-    color: var(--accent-color);
-    text-decoration: none;
-  }
-
-  /* Hero */
-  .hero {
-    margin-bottom: 1rem;
-    padding-bottom: 2rem;
-    border-bottom: 1px solid var(--border-color);
-  }
-
-  .hero-image {
-    width: 100%;
-    max-height: 260px;
-    object-fit: cover;
-    object-position: center;
-    border-radius: 8px;
-    margin-bottom: 1.2rem;
-    border: 1px solid var(--border-color);
-  }
-
-  .hero-meta {
-    margin-bottom: 0.8rem;
-  }
-
-  .status-badge {
-    font-size: 0.7rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    padding: 0.25rem 0.6rem;
-    border-radius: 999px;
-    background-color: color-mix(in srgb, var(--accent-color) 12%, transparent);
-    color: var(--accent-color);
-    border: 1px solid color-mix(in srgb, var(--accent-color) 30%, transparent);
-  }
-
-  .hero h1 {
-    font-size: 2.4rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    margin: 0.5rem 0 0.4rem;
-    line-height: 1.2;
-  }
-
-  .tagline {
-    font-size: 1rem;
-    color: var(--text-secondary);
-    margin-bottom: 1.2rem;
-    line-height: 1.5;
-  }
-
-  .tech-stack {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  .tech-pill {
-    display: flex;
+  .evidence a {
+    display: inline-flex;
     align-items: center;
-    gap: 0.3rem;
-    font-size: 0.7rem;
-    text-transform: capitalize;
-    padding: 0.3rem 0.55rem;
-    height: 1.6rem;
-    border-radius: 0.25rem;
-    background-color: var(--chip-bg);
-    color: var(--chip-text);
-    border: 1px solid color-mix(in srgb, var(--chip-bg), transparent 60%);
-    line-height: 1;
+    gap: 0.375rem;
+    min-height: 44px;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
-  /* Sections */
-  .content-section {
-    max-width: 700px;
-    margin: 0 auto;
-    padding: 2rem 0;
-    border-bottom: 1px solid var(--border-color);
-  }
-
-  :global(.dark) .content-section {
-    border-bottom-color: #3c4144;
-  }
-
-  .content-section:last-child {
-    border-bottom: none;
-  }
-
-  .content-section h2 {
-    font-size: 1.3rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    margin-bottom: 1rem;
-    letter-spacing: 0.02rem;
-  }
-
-  .content-section > p {
-	font-size: 0.95rem;
-    line-height: 1.7;
-    color: var(--text-secondary);
-  }
-
-  /* Highlights */
-  .highlights-grid {
+  .case-intro,
+  .case-section {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 1rem;
   }
 
-  .highlight-card {
-    background: var(--bg-primary);
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-    padding: 1rem 1.1rem;
-    transition:
-      transform 180ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
-      box-shadow 180ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  }
-
-  .highlight-card:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--card-shadow);
-  }
-
-  .highlight-card h3 {
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin-bottom: 0.4rem;
-  }
-
-  .highlight-card p {
-    font-size: 0.85rem;
-    line-height: 1.6;
-    color: var(--text-secondary);
-    margin: 0;
-  }
-
-  /* Challenges */
-  .challenges-list {
+  .title-row {
     display: flex;
-    flex-direction: column;
-    gap: 1.2rem;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem 1rem;
   }
 
-  .challenge-card {
-    background: var(--bg-primary);
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-    padding: 1.2rem 1.4rem;
-  }
-
-  .challenge-card h3 {
-    font-size: 1.05rem;
-    font-weight: 600;
+  h1 {
     color: var(--text-primary);
-    margin-bottom: 1rem;
+    font-size: clamp(2rem, 6vw, 3.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
   }
 
-  .problem-block,
-  .solution-block {
-    border-radius: 4px;
-    padding: 0.75rem 1rem;
-    margin-bottom: 0.8rem;
+  .lead {
+    max-width: 62ch;
+    font-size: 1.05rem;
   }
 
-  .problem-block {
-    border-left: 3px solid var(--danger-color);
-    background-color: color-mix(in srgb, var(--danger-color) 7%, transparent);
+  .case-section {
+    padding-top: clamp(1.75rem, 4vw, 2.5rem);
+    margin-top: clamp(2rem, 5vw, 3rem);
+    border-top: 1px solid var(--border-color);
+    scroll-margin-top: 1rem;
   }
 
-  .solution-block {
-    border-left: 3px solid var(--accent-color);
-    background-color: color-mix(in srgb, var(--accent-color) 7%, transparent);
-    margin-bottom: 0;
+  h2 {
+    color: var(--text-primary);
+    font-size: clamp(1.25rem, 3vw, 1.6rem);
+    line-height: 1.3;
   }
 
-  .block-label {
-    display: block;
-    font-size: 0.7rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    margin-bottom: 0.4rem;
+  .evidence {
+    overflow: hidden;
+    border: 1px solid var(--border-frame);
+    border-radius: 0.875rem;
+    background-color: var(--bg-secondary);
+  }
+
+  .evidence figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    column-gap: 1rem;
+    padding: 0.25rem 1rem;
     color: var(--text-muted);
-  }
-
-  .problem-block .block-label {
-    color: var(--danger-color);
-  }
-
-  .solution-block .block-label {
-    color: var(--accent-color);
-  }
-
-  .problem-block p,
-  .solution-block p {
     font-size: 0.85rem;
-    line-height: 1.6;
+  }
+
+  .evidence img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-top: 1px solid var(--border-divider);
+  }
+
+  .decisions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+  }
+
+  .decisions div {
+    padding: 1rem;
+    border: 1px solid var(--border-frame);
+    border-radius: 0.875rem;
+  }
+
+  :global(html.dark) .decisions div {
+    background-color: var(--bg-secondary);
+  }
+
+  .decisions dt {
+    margin-bottom: 0.35rem;
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  .decisions dd {
     margin: 0;
     color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
   }
 
-  .challenge-image {
-    width: 100%;
-    border-radius: 6px;
-    margin-top: 1rem;
-    border: 1px solid var(--border-color);
-    object-fit: cover;
-  }
-
-  /* Dark mode overrides */
-  :global(.dark) .hero {
-    border-bottom-color: #3c4144;
-  }
-
-  :global(.dark) .highlight-card,
-  :global(.dark) .challenge-card {
-    border-color: var(--border-color);
-  }
-
-  :global(.dark) .highlight-card:hover {
-    box-shadow: var(--card-shadow);
-  }
-
-  /* Responsive */
-  @media (max-width: 768px) {
-    main {
-      padding: 3.5rem 1.5rem 2rem;
+  @media (max-width: 560px) {
+    .decisions {
+      grid-template-columns: minmax(0, 1fr);
     }
 
-    .hero h1 {
-      font-size: 1.8rem;
-    }
-
-    .highlights-grid {
-      grid-template-columns: 1fr;
+    .evidence figcaption {
+      padding-top: 0.6rem;
     }
   }
 
-  /* Print */
   @media print {
-    main {
-      padding: 0;
-      max-width: none;
-    }
-
-    .back-link,
-    .hero-image,
-    .challenge-image,
-    .tech-stack {
+    .evidence a {
       display: none;
     }
 
-    .hero {
-      padding-bottom: 1rem;
-      margin-bottom: 1rem;
-    }
-
-    .content-section {
-      padding: 1rem 0;
-    }
-
-    .highlight-card,
-    .challenge-card {
-      border: none;
-      padding: 0.5rem 0;
+    .evidence,
+    .decisions div {
       break-inside: avoid;
     }
   }

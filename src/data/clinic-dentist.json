@@ -1,45 +1,47 @@
 {
   "name": "Clinic Dentist",
-  "tagline": "Full stack management system for dental clinics",
-  "description": "Private client project, a full-stack web platform built to make the daily operations of a dental clinic easier to manage. The system includes patient management, appointment scheduling, odontogram tracking, radiography uploads, treatment planning, and payment follow-up. With role-aware workflows and server-side validation, it helps replace manual work with a clearer and more reliable process.",
+  "summary": "I built a full-stack platform for dental clinics. The documented pilot focused on patient records, appointment scheduling, and dental charts.",
   "status": "In progress",
   "technologies": ["nextjs", "typescript", "supabase", "shadcn", "tailwind"],
-  "highlights": [
+  "sections": [
     {
-      "title": "Patient records",
-      "description": "Centralized patient profiles with contact data, appointment history, odontogram tracking, radiography uploads, administrative notes, and treatment plans."
+      "id": "scheduling",
+      "title": "Preventing double bookings",
+      "description": "Reception staff can see which times are occupied before booking. If two people try to book the same dentist at once, the database rejects the overlapping appointment.",
+      "evidence": {
+        "label": "Booking form",
+        "src": "/assets/projects/clinic-dentist-booking.jpg",
+        "alt": "Booking form with a fictional patient. 08:00 is available, and 08:30, 09:00, and 09:30 are marked as occupied.",
+        "width": 1260,
+        "height": 548
+      },
+      "decisions": [
+        {
+          "title": "Booking form",
+          "description": "The form fetches availability for the selected dentist and date, disables occupied start times, and checks the requested duration."
+        },
+        {
+          "title": "Database constraint",
+          "description": "PostgreSQL rejects overlapping active appointments for the same dentist. The app shows a recoverable conflict so staff can pick another time."
+        }
+      ]
     },
     {
-      "title": "Appointment scheduling",
-      "description": "Weekly calendar scheduling with server-side conflict validation, busy slot awareness in the UI, and appointment status management."
+      "id": "dental-history",
+      "title": "Keeping a history of dental changes",
+      "description": "The chart shows the current state of each tooth. When a treatment changes that state, the timeline keeps the tooth, surface, previous diagnosis, and treatment so the dentist can follow what changed over time.",
+      "evidence": {
+        "label": "Dental chart and treatment history",
+        "src": "/assets/projects/clinic-dentist-odontogram.jpg",
+        "alt": "Dental chart and treatment timeline for a fictional record. The timeline shows a change from decay to a resin filling on tooth 16.",
+        "width": 1548,
+        "height": 1656
+      }
     },
     {
-      "title": "Role-based access",
-      "description": "Distinct permission levels for admins, dentists, and reception staff, with navigation and restricted sections tailored to each workflow."
-    },
-    {
-      "title": "Operational dashboard",
-      "description": "Dashboard with daily occupancy, total patient count, odontogram alerts, and a quick view of today's schedule with appointment statuses."
-    }
-  ],
-  "challenges": [
-    {
-      "title": "Appointment conflict validation",
-      "problem": "The clinic needed to prevent overlapping bookings during scheduling, especially when multiple appointments could be created around the same time.",
-      "solution": "Implemented server-side conflict detection using time-range intersection logic, rejecting bookings when an active appointment overlaps the requested slot. The booking form also loads busy slots in advance and disables conflicting times in the UI.",
-      "image": null
-    },
-    {
-      "title": "Role-aware access control",
-      "problem": "The application needed to support admins, dentists, and reception staff with different views and responsibilities without splitting the product into separate tools.",
-      "solution": "Built a single Next.js application with guarded sections backed by Supabase authentication and profile roles, so each user type only sees the areas relevant to their workflow.",
-      "image": null
-    },
-    {
-      "title": "Clinical history traceability",
-      "problem": "The clinic needed a better way to preserve the progression of treatments instead of only storing the latest odontogram state.",
-      "solution": "Added a dedicated dental evolution flow where each clinical update is stored as a new historical record, including tooth, surface, previous diagnosis, treatment applied, and description, while also syncing the current odontogram state for day-to-day use.",
-      "image": null
+      "id": "access",
+      "title": "Access by role and clinic",
+      "description": "Administrators, dentists, and reception staff use the same application. The interface shows the tools each role needs, and server-side checks enforce what each person can access within their clinic."
     }
   ]
 }

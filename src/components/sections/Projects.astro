@@ -1,26 +1,13 @@
 ---
 import { projects } from "@cv";
 import Section from "@/components/Section.astro";
+import TechnologyList from "@/components/TechnologyList.astro";
 import ArrowIcon from "@/icons/ArrowIcon.astro";
 import ProjectsIcon from "@/icons/ProjectsIcon.astro";
 
 const orderedProjects = [...(projects ?? [])].sort(
   (a, b) => Number(b.featured ?? false) - Number(a.featured ?? false),
 );
-
-const TECHNOLOGY_NAMES: Record<string, string> = {
-  astro: "Astro",
-  gsap: "GSAP",
-  nextjs: "Next.js",
-  nodejs: "Node.js",
-  prismic: "Prismic",
-  react: "React",
-  resend: "Resend",
-  shadcn: "shadcn/ui",
-  supabase: "Supabase",
-  tailwind: "Tailwind CSS",
-  typescript: "TypeScript",
-};
 ---
 
 <Section title="Projects" id="projects">
@@ -37,7 +24,7 @@ const TECHNOLOGY_NAMES: Record<string, string> = {
         <li data-reveal style={`--reveal-index: ${(index % 2) + 1}`}>
           <article class="project">
             <header class="project-header">
-              <h3 transition:name={slug ? `${slug}-title` : undefined}>{name}</h3>
+              <h3>{name}</h3>
               {status && <p class="status-label">{status}</p>}
             </header>
 
@@ -48,7 +35,6 @@ const TECHNOLOGY_NAMES: Record<string, string> = {
                   alt={`${name} project screenshot`}
                   loading="lazy"
                   decoding="async"
-                  transition:name={slug ? `${slug}-image` : undefined}
                 />
               </figure>
             )}
@@ -58,17 +44,14 @@ const TECHNOLOGY_NAMES: Record<string, string> = {
             {(technologies.length > 0 || hasLinks) && (
               <footer class="project-footer">
                 {technologies.length > 0 && (
-                  <ul class="technologies" aria-label="Technologies">
-                    {technologies.map((technology) => (
-                      <li>{TECHNOLOGY_NAMES[technology] ?? technology}</li>
-                    ))}
-                  </ul>
+                  <TechnologyList technologies={technologies} />
                 )}
                 {hasLinks && (
                   <div class="project-links">
                     {slug && (
                       <a
                         href={`/projects/${slug}/`}
+                        data-astro-reload={slug === "clinic-dentist" ? "" : undefined}
                         aria-label={`Read case study: ${name}`}
                         data-analytics-event="project_details_click"
                         data-analytics-label={name}
@@ -166,22 +149,6 @@ const TECHNOLOGY_NAMES: Record<string, string> = {
     display: grid;
     gap: 0.625rem;
     margin-top: auto;
-  }
-
-  .technologies {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.375rem;
-  }
-
-  .technologies li {
-    padding: 0.15rem 0.5rem;
-    border: 1px solid var(--border-divider);
-    border-radius: var(--radius-pill);
-    color: var(--text-secondary);
-    font-size: 0.8rem;
-    line-height: 1.4;
-    overflow-wrap: anywhere;
   }
 
   .project-links {
