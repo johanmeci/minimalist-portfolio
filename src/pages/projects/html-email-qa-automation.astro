@@ -17,7 +17,7 @@ import "@/styles/global.css";
         <p>{HTML_EMAIL_QA.summary}</p>
       </header>
 
-      <section>
+      <section data-reveal>
         <h2>Before and after</h2>
         <dl class="comparison">
           <div>
@@ -34,7 +34,7 @@ import "@/styles/global.css";
         <p>Approximate production time per email. The estimated savings ranged from {HTML_EMAIL_QA.savings}, depending on the email.</p>
       </section>
 
-      <section>
+      <section data-reveal>
         <h2>How the tool works</h2>
         <ol class="workflow">
           <li>Upload the HTML and preview the email.</li>
@@ -44,7 +44,7 @@ import "@/styles/global.css";
         </ol>
       </section>
 
-      <section>
+      <section data-reveal>
         <h2>Why I used rules</h2>
         <p>
           I used deterministic rules for the HTML changes so the same input and rule set produce the same result. I integrated a Claude Skill to make the workflow easier to use.
