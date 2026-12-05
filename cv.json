@@ -294,6 +294,7 @@
     },
     {
       "name": "Studio Models",
+      "hidden": true,
       "description": "Marketing website for a model agency focused on talent scouting and fashion production. Built with Astro for fast performance, with contact and inquiry forms delivered through Resend.",
       "links": [
         {
@@ -311,6 +312,7 @@
     },
     {
       "name": "GB Media Group",
+      "hidden": true,
       "description": "Corporate website for a digital services agency, built with React and Prismic. The goal was to give non-technical teams an easy editing experience while keeping the interface clean, responsive, and simple to maintain.",
       "links": [
         {
@@ -327,6 +329,7 @@
     },
     {
       "name": "Edpracol Website",
+      "hidden": true,
       "featured": true,
       "description": "High-performance landing page for a beauty and personal care distributor, built with Astro, GSAP animations, and Prismic CMS, with a focus on Core Web Vitals.",
       "links": [

@@ -5,9 +5,9 @@ import TechnologyList from "@/components/TechnologyList.astro";
 import ArrowIcon from "@/icons/ArrowIcon.astro";
 import ProjectsIcon from "@/icons/ProjectsIcon.astro";
 
-const orderedProjects = [...(projects ?? [])].sort(
-  (a, b) => Number(b.featured ?? false) - Number(a.featured ?? false),
-);
+const orderedProjects = (projects ?? [])
+  .filter(({ hidden }) => !hidden)
+  .sort((a, b) => Number(b.featured ?? false) - Number(a.featured ?? false));
 ---
 
 <Section title="Projects" id="projects">

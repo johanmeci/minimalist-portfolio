@@ -102,6 +102,10 @@ const printInfo = [email, linkedUrl].filter(Boolean).join(" • ");
     padding-block: clamp(2rem, 5vw, 4rem) clamp(2.5rem, 7vw, 5rem);
   }
 
+  .hero::before {
+    bottom: calc(-1 * clamp(10rem, 16rem - 12vw, 14rem));
+  }
+
   .container {
     display: flex;
     align-items: center;
