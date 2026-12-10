@@ -34,25 +34,14 @@ The goal is not to create a large design system. The goal is to preserve the exi
 
 ### Typography
 
-The site uses two families:
+The site uses two families.
 
-- `JetBrains Mono` for body text, interface text, and the overall technical personality
-- `Space Grotesk` for headings
+- Geist Pixel Square at weight 400 for the portfolio name, homepage section titles, case study titles, and the 404 numeral. Apply it with `.pixel-heading`.
+- Ubuntu Mono at weights 400 and 700 for body copy, case study subheadings, card titles, metadata, and controls.
 
-Guidelines:
+Body copy starts at `1rem` with normal letter spacing and `1.6` line height. Keep long paragraphs to roughly 72 characters per line on wide screens.
 
-- Use `Space Grotesk` for major headings only
-- Keep body copy in the mono family already defined globally
-- Favor medium to bold headings
-- Keep paragraph sizes compact and readable
-- Avoid oversized hero text outside top-level page headers
-
-Typical tone:
-
-- `h1`: bold, prominent, clean
-- `h2`: section heading with modest scale
-- body text: compact, calm, readable
-- labels / metadata: small, muted, functional
+Geist Pixel Square is self-hosted as WOFF2. Its SIL Open Font License is in `public/assets/fonts/geist-pixel-OFL.txt`.
 
 ### Color System
 

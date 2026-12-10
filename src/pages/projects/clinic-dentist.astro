@@ -20,7 +20,7 @@ const bookingPreview = data.sections[0].evidence;
       <CaseHeader backHref="/#projects" backLabel="Back to projects">
         <div class="case-intro">
           <div class="title-row" data-reveal>
-            <h1>{data.name}</h1>
+            <h1 class="pixel-heading">{data.name}</h1>
             <span class="status-label">{data.status}</span>
           </div>
           <p class="lead" data-reveal style="--reveal-index: 1">{data.summary}</p>
@@ -89,6 +89,10 @@ const bookingPreview = data.sections[0].evidence;
   .case-section {
     display: grid;
     gap: 1rem;
+  }
+
+  .case-section > p {
+    max-inline-size: 72ch;
   }
 
   .title-row {

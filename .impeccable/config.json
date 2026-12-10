@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-12-10T20:23:57.476Z",
+        "reason": "User confirmed: probar Geist Pixel Square como fuente pixel art para los títulos y el número 404 del portafolio."
+      }
+    ]
+  }
+}

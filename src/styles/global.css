@@ -1,7 +1,7 @@
-/* VCR OSD Mono by Riciery Leal — https://www.dafont.com/es/vcr-osd-mono.font */
+/* Geist Pixel Square v1.9.2 — https://github.com/vercel/geist-font */
 @font-face {
-  font-family: "VCR OSD Mono";
-  src: url("/assets/fonts/vcr-osd-mono.ttf") format("truetype");
+  font-family: "Geist Pixel Square";
+  src: url("/assets/fonts/geist-pixel-square.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -11,7 +11,7 @@
   color-scheme: light;
   --section-pad-top: 3.5rem;
   --font-mono: "Ubuntu Mono", Menlo, Monaco, "Courier New", monospace;
-  --font-display: "VCR OSD Mono", var(--font-mono);
+  --font-display: "Geist Pixel Square", var(--font-mono);
   --radius-pill: 999px;
 
   /* Color system - Light mode */
@@ -61,6 +61,12 @@ html.dark {
 
 body {
   transition: var(--transition-theme);
+}
+
+.pixel-heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-synthesis: none;
 }
 
 .dotted-hero {
