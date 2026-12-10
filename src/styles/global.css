@@ -1,7 +1,17 @@
+/* VCR OSD Mono by Riciery Leal — https://www.dafont.com/es/vcr-osd-mono.font */
+@font-face {
+  font-family: "VCR OSD Mono";
+  src: url("/assets/fonts/vcr-osd-mono.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --section-pad-top: 3.5rem;
   --font-mono: "Ubuntu Mono", Menlo, Monaco, "Courier New", monospace;
+  --font-display: "VCR OSD Mono", var(--font-mono);
   --radius-pill: 999px;
 
   /* Color system - Light mode */
