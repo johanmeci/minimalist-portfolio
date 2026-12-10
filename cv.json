@@ -46,10 +46,10 @@
         "TypeScript",
         "Prismic",
         "HTML Email Development",
+        "Salesforce Marketing Cloud",
+        "Braze",
         "Stripo",
         "Email on Acid",
-        "Braze",
-        "Salesforce Marketing Cloud",
         "Vue.js",
         "REST API"
       ]
@@ -62,15 +62,15 @@
       "endDate": "2021-10-01",
       "summary": "→ Built a company intranet serving 200+ employees with custom WordPress plugins and themes, enabling users to publish posts, view marketing announcements, create peer-to-peer announcements, and authenticate via company Active Directory, improving internal communication and reducing reliance on email.\n\n→ Built a self-service support portal for a base of 10,000+ clients using custom WordPress plugins and themes. The portal offered ticket management, real-time communication, product documentation, and live webinars, reducing inbound support calls by an estimated 40%.\n\n→ Designed MySQL database schemas to support multi-user workflows, real-time communication, and reporting across both platforms.\n\n→ Integrated REST APIs to connect WordPress with internal systems (Active Directory, ticketing backend) and external services, keeping data consistent across the organization.",
       "technologies": [
-        "PHP",
         "WordPress",
+        "PHP",
         "MySQL",
+        "Custom Themes & Plugins",
         "REST API",
+        "Active Directory Integration",
         "JavaScript",
         "HTML",
-        "CSS",
-        "Active Directory Integration",
-        "Custom Themes & Plugins"
+        "CSS"
       ]
     },
     {
@@ -85,10 +85,10 @@
         "HTML",
         "CSS",
         "PHP",
-        "Adobe Illustrator",
-        "SEO Fundamentals",
         "Responsive Design",
-        "Cross-browser Compatibility"
+        "Cross-browser Compatibility",
+        "SEO Fundamentals",
+        "Adobe Illustrator"
       ]
     }
   ],
@@ -155,6 +155,16 @@
       ]
     },
     {
+      "name": "JavaScript",
+      "level": "Master",
+      "keywords": [
+        "Web Development",
+        "Frontend",
+        "Backend",
+        "Fullstack"
+      ]
+    },
+    {
       "name": "HTML",
       "level": "Master",
       "keywords": [
@@ -172,16 +182,6 @@
       ]
     },
     {
-      "name": "JavaScript",
-      "level": "Master",
-      "keywords": [
-        "Web Development",
-        "Frontend",
-        "Backend",
-        "Fullstack"
-      ]
-    },
-    {
       "name": "Tailwind",
       "level": "Advanced",
       "keywords": [
@@ -189,16 +189,6 @@
         "Frontend",
         "CSS Framework",
         "Responsive Design"
-      ]
-    },
-    {
-      "name": "MySQL",
-      "level": "Advanced",
-      "keywords": [
-        "Databases",
-        "SQL",
-        "Data Storage",
-        "Backend"
       ]
     },
     {
@@ -221,42 +211,6 @@
       ]
     },
     {
-      "name": "Stripo",
-      "level": "Advanced",
-      "keywords": [
-        "Email Development",
-        "Marketing",
-        "Templates"
-      ]
-    },
-    {
-      "name": "Email on Acid",
-      "level": "Advanced",
-      "keywords": [
-        "Email Testing",
-        "Quality Assurance",
-        "Marketing"
-      ]
-    },
-    {
-      "name": "Braze",
-      "level": "Advanced",
-      "keywords": [
-        "Customer Engagement",
-        "Marketing Automation",
-        "CRM"
-      ]
-    },
-    {
-      "name": "Salesforce Marketing Cloud",
-      "level": "Advanced",
-      "keywords": [
-        "CRM",
-        "Marketing Cloud",
-        "Enterprise"
-      ]
-    },
-    {
       "name": "Git",
       "level": "Advanced",
       "keywords": [
@@ -274,6 +228,52 @@
         "Source Code",
         "Git"
       ]
+    },
+    {
+      "name": "MySQL",
+      "level": "Advanced",
+      "keywords": [
+        "Databases",
+        "SQL",
+        "Data Storage",
+        "Backend"
+      ]
+    },
+    {
+      "name": "Salesforce Marketing Cloud",
+      "level": "Advanced",
+      "keywords": [
+        "CRM",
+        "Marketing Cloud",
+        "Enterprise"
+      ]
+    },
+    {
+      "name": "Braze",
+      "level": "Advanced",
+      "keywords": [
+        "Customer Engagement",
+        "Marketing Automation",
+        "CRM"
+      ]
+    },
+    {
+      "name": "Stripo",
+      "level": "Advanced",
+      "keywords": [
+        "Email Development",
+        "Marketing",
+        "Templates"
+      ]
+    },
+    {
+      "name": "Email on Acid",
+      "level": "Advanced",
+      "keywords": [
+        "Email Testing",
+        "Quality Assurance",
+        "Marketing"
+      ]
     }
   ],
   "projects": [
@@ -287,8 +287,8 @@
         "nextjs",
         "typescript",
         "supabase",
-        "shadcn",
-        "tailwind"
+        "tailwind",
+        "shadcn"
       ],
       "slug": "clinic-dentist"
     },

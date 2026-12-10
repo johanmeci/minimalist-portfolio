@@ -1,40 +1,15 @@
 ---
-import SkillsIcon from "@/icons/SkillsIcon.astro";
-import Section from "../Section.astro";
-
 import { skills } from "@cv";
+import Section from "@/components/Section.astro";
+import TechnologyCarousel from "@/components/TechnologyCarousel.astro";
+import SkillsIcon from "@/icons/SkillsIcon.astro";
+
+const skillNames = (skills ?? []).map(({ name }) => name);
 ---
 
-<Section title="Skills" id="skills">
+<Section title="Technologies" id="skills">
   <SkillsIcon slot="icon" />
-  <ul>
-    {
-      (skills || []).map(({ name }, index) => (
-        <li data-reveal style={`--reveal-index: ${index}`}><span>{name}</span></li>
-      ))
-    }
-  </ul>
+  <div data-reveal>
+    <TechnologyCarousel technologies={skillNames} />
+  </div>
 </Section>
-
-<style>
-  ul {
-    display: inline-flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  li {
-    font-weight: 500;
-    border: 1px solid var(--border-divider);
-    border-radius: var(--radius-pill);
-    background-color: var(--bg-primary);
-    color: var(--text-primary);
-    padding: 0.3rem 0.6rem;
-    font-size: 0.9rem;
-    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  li:hover {
-    transform: translateY(-2px);
-  }
-</style>

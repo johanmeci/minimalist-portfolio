@@ -2,7 +2,7 @@
   "name": "Clinic Dentist",
   "summary": "I built a full-stack platform for dental clinics. The documented pilot focused on patient records, appointment scheduling, and dental charts.",
   "status": "In progress",
-  "technologies": ["nextjs", "typescript", "supabase", "shadcn", "tailwind"],
+  "technologies": ["nextjs", "typescript", "supabase", "tailwind", "shadcn"],
   "sections": [
     {
       "id": "scheduling",

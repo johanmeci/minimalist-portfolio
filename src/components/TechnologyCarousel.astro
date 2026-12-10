@@ -1,0 +1,98 @@
+---
+import TechnologyList from "@/components/TechnologyList.astro";
+
+interface Props {
+  technologies: string[];
+}
+
+const { technologies } = Astro.props;
+---
+
+<technology-carousel>
+  <div class="carousel-window">
+    <div class="carousel-track">
+      <TechnologyList technologies={technologies} showLogos />
+    </div>
+  </div>
+</technology-carousel>
+
+<script>
+  class TechnologyCarousel extends HTMLElement {
+    private cleanup?: () => void;
+
+    connectedCallback() {
+      const track = this.querySelector(".carousel-track");
+      const list = track?.querySelector("ul");
+      if (!track || !list || list.children.length < 2) return;
+
+      const copy = list.cloneNode(true) as HTMLUListElement;
+      copy.setAttribute("aria-hidden", "true");
+      track.append(copy);
+
+      const observer = new IntersectionObserver(([entry]) => {
+        this.toggleAttribute("data-in-view", entry.isIntersecting);
+      });
+      observer.observe(this);
+
+      this.setAttribute("data-ready", "");
+
+      this.cleanup = () => {
+        observer.disconnect();
+        copy.remove();
+      };
+    }
+
+    disconnectedCallback() {
+      this.cleanup?.();
+    }
+  }
+
+  customElements.define("technology-carousel", TechnologyCarousel);
+</script>
+
+<style>
+  technology-carousel {
+    display: block;
+  }
+
+  .carousel-track > :global(ul[aria-hidden="true"]) {
+    display: none;
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    technology-carousel[data-ready] {
+      --carousel-gap: clamp(1.75rem, 4vw, 2.75rem);
+      --edge-fade: clamp(0.875rem, 4vw, 2rem);
+      margin-top: 1.125rem;
+    }
+
+    [data-ready] .carousel-window {
+      overflow: clip;
+      mask-image: linear-gradient(to right, transparent, black var(--edge-fade), black calc(100% - var(--edge-fade)), transparent);
+    }
+
+    [data-ready] .carousel-track {
+      display: flex;
+      width: max-content;
+      animation: scroll-technologies 54s linear infinite paused;
+    }
+
+    [data-ready][data-in-view] .carousel-track {
+      animation-play-state: running;
+    }
+
+    [data-ready] .carousel-track > :global(.technologies-with-logos) {
+      display: flex;
+      flex: none;
+      flex-wrap: nowrap;
+      gap: var(--carousel-gap);
+      margin-top: 0;
+      padding-inline: calc(var(--carousel-gap) / 2);
+      white-space: nowrap;
+    }
+
+    @keyframes scroll-technologies {
+      to { transform: translateX(-50%); }
+    }
+  }
+</style>

@@ -1,27 +1,83 @@
 ---
 interface Props {
   technologies: string[];
+  label?: string;
+  showLogos?: boolean;
 }
 
-const { technologies } = Astro.props;
+interface Technology {
+  name: string;
+  format?: "png";
+  wide?: boolean;
+}
 
-const TECHNOLOGY_NAMES: Record<string, string> = {
-  astro: "Astro",
-  gsap: "GSAP",
-  nextjs: "Next.js",
-  nodejs: "Node.js",
-  prismic: "Prismic",
-  react: "React",
-  resend: "Resend",
-  shadcn: "shadcn/ui",
-  supabase: "Supabase",
-  tailwind: "Tailwind CSS",
-  typescript: "TypeScript",
+const { technologies, label = "Technologies", showLogos = false } = Astro.props;
+
+const TECHNOLOGIES: Record<string, Technology> = {
+  astro: { name: "Astro" },
+  braze: { name: "Braze", format: "png", wide: true },
+  css: { name: "CSS" },
+  emailonacid: { name: "Email on Acid", format: "png" },
+  git: { name: "Git" },
+  github: { name: "GitHub" },
+  gsap: { name: "GSAP", wide: true },
+  html: { name: "HTML" },
+  javascript: { name: "JavaScript" },
+  mysql: { name: "MySQL" },
+  nextjs: { name: "Next.js" },
+  nodejs: { name: "Node.js" },
+  prismic: { name: "Prismic" },
+  react: { name: "React" },
+  resend: { name: "Resend" },
+  salesforcemarketingcloud: { name: "Salesforce Marketing Cloud" },
+  shadcn: { name: "shadcn/ui" },
+  stripo: { name: "Stripo" },
+  supabase: { name: "Supabase" },
+  tailwind: { name: "Tailwind CSS" },
+  typescript: { name: "TypeScript" },
+};
+
+const TECHNOLOGY_ALIASES: Record<string, string> = {
+  shadcnui: "shadcn",
+  tailwindcss: "tailwind",
 };
 ---
 
-<ul class="technologies" aria-label="Technologies" role="list">
-  {technologies.map((technology) => <li>{TECHNOLOGY_NAMES[technology] ?? technology}</li>)}
+<ul class:list={["technologies", { "technologies-with-logos": showLogos }]} aria-label={label} role="list">
+  {technologies.map((technology) => {
+    const key = technology.toLowerCase().replace(/[^a-z0-9]/g, "");
+    const slug = Object.hasOwn(TECHNOLOGY_ALIASES, key) ? TECHNOLOGY_ALIASES[key] : key;
+    const logo = Object.hasOwn(TECHNOLOGIES, slug) ? TECHNOLOGIES[slug] : undefined;
+    const name = logo?.name ?? technology;
+
+    if (!showLogos) return <li class="technology-chip">{name}</li>;
+
+    return (
+      <li>
+        {logo ? (
+          <img
+            class:list={["technology-logo", { "technology-logo-wide": logo.wide }]}
+            src={`/assets/icons/${slug}-icon.${logo.format ?? "svg"}`}
+            alt=""
+            width="28"
+            height="28"
+          />
+        ) : (
+          <svg class="technology-logo" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-14-4 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        )}
+        <span class="technology-name">{name}</span>
+      </li>
+    );
+  })}
 </ul>
 
 <style>
@@ -31,7 +87,7 @@ const TECHNOLOGY_NAMES: Record<string, string> = {
     gap: 0.375rem;
   }
 
-  li {
+  .technology-chip {
     padding: 0.15rem 0.5rem;
     border: 1px solid var(--border-divider);
     border-radius: var(--radius-pill);
@@ -39,5 +95,52 @@ const TECHNOLOGY_NAMES: Record<string, string> = {
     font-size: 0.8rem;
     line-height: 1.4;
     overflow-wrap: anywhere;
+  }
+
+  .technologies-with-logos {
+    --logo-size: 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem 1rem;
+    margin-top: 1.125rem;
+  }
+
+  .technologies-with-logos li {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 2.5rem;
+  }
+
+  .technology-name {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .technology-logo {
+    display: block;
+    flex: none;
+    width: var(--logo-size);
+    height: var(--logo-size);
+    object-fit: contain;
+    filter: grayscale(1) brightness(0.5);
+  }
+
+  .technology-logo-wide {
+    width: calc(var(--logo-size) * 1.6);
+  }
+
+  @media screen {
+    :global(html.dark) .technology-logo {
+      filter: grayscale(1) brightness(0.5) invert(1);
+    }
+  }
+
+  @media (max-width: 620px) {
+    .technologies-with-logos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 </style>
