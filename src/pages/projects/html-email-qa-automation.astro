@@ -9,57 +9,115 @@ import "@/styles/global.css";
   <main class="case-page" id="main-content">
     <article>
       <CaseHeader backHref={`/#${HTML_EMAIL_QA.experienceAnchor}`} backLabel={`Back to ${HTML_EMAIL_QA.employer}`}>
-        <p>{HTML_EMAIL_QA.employer} · Internal tool</p>
+        <p class="case-meta">{HTML_EMAIL_QA.employer} · Internal tool</p>
         <h1>{HTML_EMAIL_QA.title}</h1>
-        <p>{HTML_EMAIL_QA.summary}</p>
-      </CaseHeader>
+        <p class="case-lead">{HTML_EMAIL_QA.summary}</p>
 
-      <section class="case-column case-overview" aria-label="Project overview" data-reveal>
-        <div class="overview-context">
-          <h2>Context</h2>
-          <p>Before testing, I reviewed each email for recurring HTML issues and edited the markup by hand.</p>
-        </div>
-
-        <div class="overview-result">
-          <h2>Result</h2>
-          <dl class="comparison">
+        <div class="case-impact">
+          <p class="impact-savings">
+            <strong>{HTML_EMAIL_QA.savings}</strong>
+            <span>estimated production time saved per email</span>
+          </p>
+          <dl class="production-times">
             <div>
               <dt>Manual workflow</dt>
               <dd>{HTML_EMAIL_QA.timeBefore}</dd>
             </div>
             <div>
               <dt>With the tool</dt>
-              <dd class="time-after">{HTML_EMAIL_QA.timeAfter}</dd>
+              <dd>{HTML_EMAIL_QA.timeAfter}</dd>
             </div>
           </dl>
-          <p>Estimated production time per email, with savings of <strong>{HTML_EMAIL_QA.savings}</strong>.</p>
+        </div>
+      </CaseHeader>
+
+      <section class="case-column case-section problem" aria-labelledby="problem-title">
+        <div class="section-copy">
+          <h2 id="problem-title">Manual QA for bilingual campaigns</h2>
+          <p>
+            Stripo exports both language versions in one HTML file. I used to review both by hand, from personalization and unsubscribe links to differences in campaign copy. Some formatting issues only surfaced after Salesforce processed the email for sending.
+          </p>
         </div>
 
-        <div class="overview-process">
-          <h2>Process</h2>
-          <ol class="workflow">
-            <li>Upload the HTML and preview the email.</li>
-            <li>Run validation to surface recurring markup issues.</li>
-            <li>Apply the fixes defined by the tool’s rules.</li>
-            <li>Download the corrected HTML and continue with Salesforce testing.</li>
-          </ol>
-        </div>
+        <figure class="copy-example">
+          <figcaption class="frame-heading">Example of a bilingual copy mismatch</figcaption>
+          <dl class="copy-versions">
+            <div>
+              <dt>English</dt>
+              <dd>Earn a <strong>$100</strong> bonus.</dd>
+            </div>
+            <div>
+              <dt>Spanish</dt>
+              <dd lang="es">Gana un bono de <strong>$150</strong>.</dd>
+            </div>
+          </dl>
+        </figure>
       </section>
 
-      <section class="case-column" data-reveal>
-        <h2>Why I used rules</h2>
-        <p>
-          I used deterministic rules for the HTML changes so the same input and rule set produce the same result. I integrated a Claude Skill to make the workflow easier to use.
+      <section class="case-column case-section" aria-labelledby="tool-title">
+        <h2 id="tool-title">A validator that finds and fixes issues</h2>
+        <p class="section-intro">
+          I built <code>email-validator-cli</code> in Node.js. The web interface previews either language, highlights findings in the email and its source, and exports corrected HTML. The CLI compares revisions and extracts English and Spanish copy side by side.
         </p>
-        <p>
-          Email templates vary in structure. When a new template surfaces an exception, it gives me a concrete case to refine the rules. The exported HTML still goes through the usual testing workflow.
+
+        <figure class="validation-report">
+          <figcaption class="frame-heading">Example validation findings</figcaption>
+          <ul class="findings" role="list">
+            <li class="finding">
+              <p class="finding-location">EN · line 36</p>
+              <p class="finding-detail">Broken first-name variable</p>
+              <strong class="finding-action">Auto-fix</strong>
+            </li>
+            <li class="finding">
+              <p class="finding-location">ES · line 218</p>
+              <p class="finding-detail">Incorrect unsubscribe link</p>
+              <strong class="finding-action">Auto-fix</strong>
+            </li>
+            <li class="finding">
+              <p class="finding-location">EN + ES</p>
+              <p class="finding-detail">Bonus amounts differ</p>
+              <strong class="finding-action needs-review">Needs review</strong>
+            </li>
+          </ul>
+        </figure>
+
+        <p class="rule-note">
+          I based the rules on recurring issues from approved campaigns. Validation and automatic fixes share the same detection logic. As of December 2026, the tool had <strong>60 rules and 413 automated tests</strong>.
         </p>
+      </section>
+
+      <section class="case-column case-section" aria-labelledby="solution-title">
+        <h2 id="solution-title">From Stripo export to final QA</h2>
+        <p class="section-intro">
+          Checking every Stripo export before final QA catches broken links and flags conflicting offers before they reach subscribers.
+          The workflow produces a corrected file and flags decisions that still need a person, with the language and source line.
+        </p>
+
+        <ol class="send-flow" role="list">
+          <li>
+            <h3>Export both versions</h3>
+            <p>Start with one bilingual HTML file from Stripo.</p>
+          </li>
+          <li class="automation-step">
+            <h3>Fix and compare</h3>
+            <p>The Claude Code skill <code>fix-email</code> applies rule-based fixes, revalidates the file, and compares English and Spanish copy block by block.</p>
+          </li>
+          <li>
+            <h3>Approve and test</h3>
+            <p>Confirm copy and missing destinations. Test the corrected email in Outlook and mobile Gmail before sending through Salesforce.</p>
+          </li>
+        </ol>
       </section>
     </article>
   </main>
 </Layout>
 
 <style>
+  .case-meta {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
   h1 {
     margin: 0.5rem 0 0.75rem;
     color: var(--text-primary);
@@ -68,97 +126,234 @@ import "@/styles/global.css";
     text-wrap: balance;
   }
 
-  section {
-    margin-top: 2rem;
-    padding-top: 1.5rem;
+  .case-lead {
+    max-width: 58ch;
+    font-size: 1.1rem;
+  }
+
+  .case-impact {
+    display: grid;
+    gap: 1.125rem;
+    margin-top: clamp(1.5rem, 4vw, 2.25rem);
+    padding-block: 1.25rem;
+    border-block: 1px solid var(--border-divider);
+  }
+
+  .impact-savings {
+    display: grid;
+    gap: 0.375rem;
+  }
+
+  .impact-savings strong {
+    color: var(--accent-color);
+    font-size: clamp(3rem, 8vw, 4.5rem);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.055em;
+  }
+
+  .production-times {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    align-self: center;
+    margin: 0;
+  }
+
+  .production-times > div {
+    padding-inline-start: 0.75rem;
+    border-inline-start: 1px solid var(--border-divider);
+  }
+
+  .production-times dt {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .production-times dd {
+    margin: 0.25rem 0 0;
+    color: var(--text-primary);
+    font-size: clamp(1.3rem, 4vw, 1.6rem);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .case-section {
+    margin-top: clamp(2.25rem, 6vw, 3.25rem);
+  }
+
+  .case-section + .case-section {
+    padding-top: clamp(1.75rem, 4vw, 2.25rem);
     border-top: 1px solid var(--border-color);
   }
 
   h2 {
     margin-bottom: 0.75rem;
     color: var(--text-primary);
-    font-size: 1.4rem;
+    font-size: clamp(1.4rem, 3.5vw, 1.75rem);
+    line-height: 1.15;
+    text-wrap: balance;
   }
 
-  .case-overview {
+  .section-intro {
+    max-width: 65ch;
+  }
+
+  .problem {
     display: grid;
-    grid-template-areas: "context" "result" "process";
-    gap: 1.5rem;
+    gap: 1rem 1.5rem;
+    align-items: start;
   }
 
-  .overview-context {
-    grid-area: context;
-  }
-
-  .overview-process {
-    grid-area: process;
-  }
-
-  .overview-result {
-    grid-area: result;
-    padding: 1rem;
+  .copy-example,
+  .validation-report {
+    --frame-inset: clamp(0.75rem, 3vw, 1.125rem);
+    min-width: 0;
+    margin: 0;
     border: 1px solid var(--border-frame);
     border-radius: 0.875rem;
-    background: color-mix(in srgb, var(--accent-color) 7%, var(--bg-primary));
+    background-color: color-mix(in srgb, var(--bg-secondary) 45%, var(--bg-primary));
   }
 
-  .comparison {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
-    margin: 0 0 0.75rem;
+  .frame-heading {
+    padding: 0.625rem var(--frame-inset);
+    border-bottom: 1px solid var(--border-divider);
+    color: var(--text-muted);
+    font-size: 0.9rem;
   }
 
-  .comparison dt {
-    color: var(--text-secondary);
+  .copy-versions {
+    margin: 0;
+  }
+
+  .copy-versions > div {
+    padding: 0.65rem var(--frame-inset);
+  }
+
+  .copy-versions > div + div {
+    border-top: 1px solid var(--border-divider);
+  }
+
+  .copy-versions dt {
+    color: var(--text-muted);
     font-size: 0.85rem;
   }
 
-  .comparison dd {
-    margin: 0.25rem 0 0;
+  .copy-versions dd {
+    margin: 0.125rem 0 0;
     color: var(--text-primary);
-    font-size: clamp(1.375rem, 4vw, 1.75rem);
-    font-weight: 700;
+  }
+
+  .copy-versions strong {
+    color: var(--accent-color);
+  }
+
+  .validation-report,
+  .send-flow {
+    margin-top: 1rem;
+  }
+
+  .findings,
+  .send-flow {
+    margin-bottom: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .finding {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    padding: 0.75rem var(--frame-inset);
+  }
+
+  .finding + .finding {
+    border-top: 1px solid var(--border-divider);
+  }
+
+  .finding-location {
+    grid-column: 1 / -1;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  .finding-detail {
+    color: var(--text-primary);
+  }
+
+  .finding-action {
+    font-size: 0.875rem;
+  }
+
+  .needs-review {
+    color: var(--accent-color);
+  }
+
+  .rule-note {
+    margin-top: 0.875rem;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+  }
+
+  .send-flow {
+    display: grid;
+    border-block: 1px solid var(--border-divider);
+  }
+
+  .send-flow > li {
+    padding: 0.875rem 1rem;
+  }
+
+  .send-flow > li + li {
+    border-top: 1px solid var(--border-divider);
+  }
+
+  .send-flow h3 {
+    margin-bottom: 0.35rem;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 1.125rem;
     line-height: 1.2;
   }
 
-  .comparison .time-after {
+  .automation-step {
+    background-color: color-mix(in srgb, var(--accent-color) 7%, var(--bg-primary));
+  }
+
+  .automation-step h3 {
     color: var(--accent-color);
   }
 
-  .workflow {
-    display: grid;
-    gap: 0.35rem;
-    margin: 0;
-    padding-inline-start: 1.5rem;
-    color: var(--text-secondary);
+  .send-flow p {
     font-size: 0.95rem;
-    line-height: 1.6;
   }
 
-  .workflow li::marker {
-    color: var(--accent-color);
-    font-weight: 700;
-  }
-
-  p + p {
-    margin-top: 0.75rem;
-  }
-
-  @media (min-width: 768px) {
-    .case-overview {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
-      grid-template-areas: "context process result";
-      align-items: start;
+  @media (min-width: 40rem) {
+    .case-impact {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 1.5rem;
     }
 
-    .overview-context,
-    .overview-process {
-      padding-top: 1rem;
+    .problem {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
     }
 
-    .comparison {
-      grid-template-columns: minmax(0, 1fr);
+    .finding {
+      grid-template-columns: 7rem minmax(0, 1fr) 7rem;
+    }
+
+    .finding-location {
+      grid-column: auto;
+    }
+
+    .send-flow {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .send-flow > li + li {
+      border-top: 0;
+      border-inline-start: 1px solid var(--border-divider);
     }
   }
 </style>
