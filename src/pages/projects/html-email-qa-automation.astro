@@ -14,31 +14,36 @@ import "@/styles/global.css";
         <p>{HTML_EMAIL_QA.summary}</p>
       </CaseHeader>
 
-      <section class="case-column" data-reveal>
-        <h2>Before and after</h2>
-        <dl class="comparison">
-          <div>
-            <dt>Manual workflow</dt>
-            <dd class="duration">{HTML_EMAIL_QA.timeBefore}</dd>
-            <dd>Review the email, find recurring HTML issues, and edit the markup by hand before testing.</dd>
-          </div>
-          <div>
-            <dt>With the tool</dt>
-            <dd class="duration">{HTML_EMAIL_QA.timeAfter}</dd>
-            <dd>Preview the email, apply checks and fixes, and export the revised HTML for Salesforce testing.</dd>
-          </div>
-        </dl>
-        <p>Approximate production time per email. The estimated savings ranged from {HTML_EMAIL_QA.savings}, depending on the email.</p>
-      </section>
+      <section class="case-column case-overview" aria-label="Project overview" data-reveal>
+        <div class="overview-context">
+          <h2>Context</h2>
+          <p>Before testing, I reviewed each email for recurring HTML issues and edited the markup by hand.</p>
+        </div>
 
-      <section class="case-column" data-reveal>
-        <h2>How the tool works</h2>
-        <ol class="workflow">
-          <li>Upload the HTML and preview the email.</li>
-          <li>Run validation to surface recurring markup issues.</li>
-          <li>Apply the fixes defined by the tool’s rules.</li>
-          <li>Download the corrected HTML and continue with Salesforce testing.</li>
-        </ol>
+        <div class="overview-result">
+          <h2>Result</h2>
+          <dl class="comparison">
+            <div>
+              <dt>Manual workflow</dt>
+              <dd>{HTML_EMAIL_QA.timeBefore}</dd>
+            </div>
+            <div>
+              <dt>With the tool</dt>
+              <dd class="time-after">{HTML_EMAIL_QA.timeAfter}</dd>
+            </div>
+          </dl>
+          <p>Estimated production time per email, with savings of <strong>{HTML_EMAIL_QA.savings}</strong>.</p>
+        </div>
+
+        <div class="overview-process">
+          <h2>Process</h2>
+          <ol class="workflow">
+            <li>Upload the HTML and preview the email.</li>
+            <li>Run validation to surface recurring markup issues.</li>
+            <li>Apply the fixes defined by the tool’s rules.</li>
+            <li>Download the corrected HTML and continue with Salesforce testing.</li>
+          </ol>
+        </div>
       </section>
 
       <section class="case-column" data-reveal>
@@ -75,62 +80,85 @@ import "@/styles/global.css";
     font-size: 1.4rem;
   }
 
+  .case-overview {
+    display: grid;
+    grid-template-areas: "context" "result" "process";
+    gap: 1.5rem;
+  }
+
+  .overview-context {
+    grid-area: context;
+  }
+
+  .overview-process {
+    grid-area: process;
+  }
+
+  .overview-result {
+    grid-area: result;
+    padding: 1rem;
+    border: 1px solid var(--border-frame);
+    border-radius: 0.875rem;
+    background: color-mix(in srgb, var(--accent-color) 7%, var(--bg-primary));
+  }
+
   .comparison {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin: 0 0 1rem;
-    overflow: hidden;
-    border: 1px solid var(--border-frame);
-    border-radius: 0.875rem;
-    background: var(--bg-primary);
-  }
-
-  .comparison div {
-    padding: clamp(1rem, 4vw, 1.5rem);
-  }
-
-  .comparison div + div {
-    border-inline-start: 1px solid var(--border-divider);
-    background: color-mix(in srgb, var(--accent-color) 7%, var(--bg-primary));
+    gap: 0.75rem;
+    margin: 0 0 0.75rem;
   }
 
   .comparison dt {
     color: var(--text-secondary);
+    font-size: 0.85rem;
   }
 
-  .comparison dd,
-  .workflow {
-    margin: 0;
-    color: var(--text-secondary);
-    font-size: 0.95rem;
-    line-height: 1.6;
-  }
-
-  .comparison .duration {
-    margin: 0.25rem 0 0.5rem;
+  .comparison dd {
+    margin: 0.25rem 0 0;
     color: var(--text-primary);
-    font-size: 1.75rem;
+    font-size: clamp(1.375rem, 4vw, 1.75rem);
     font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .comparison .time-after {
+    color: var(--accent-color);
   }
 
   .workflow {
     display: grid;
     gap: 0.35rem;
+    margin: 0;
     padding-inline-start: 1.5rem;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .workflow li::marker {
+    color: var(--accent-color);
+    font-weight: 700;
   }
 
   p + p {
     margin-top: 0.75rem;
   }
 
-  @media (max-width: 560px) {
-    .comparison {
-      grid-template-columns: minmax(0, 1fr);
+  @media (min-width: 768px) {
+    .case-overview {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
+      grid-template-areas: "context process result";
+      align-items: start;
     }
 
-    .comparison div + div {
-      border-inline-start: 0;
-      border-top: 1px solid var(--border-divider);
+    .overview-context,
+    .overview-process {
+      padding-top: 1rem;
+    }
+
+    .comparison {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>
