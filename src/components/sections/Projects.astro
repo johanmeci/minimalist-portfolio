@@ -89,14 +89,9 @@ const orderedProjects = (projects ?? [])
 
 <style>
   .project-list {
-    --project-surface: var(--bg-primary);
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
-  }
-
-  :global(html.dark) .project-list {
-    --project-surface: var(--bg-secondary);
   }
 
   .project {
@@ -107,7 +102,7 @@ const orderedProjects = (projects ?? [])
     padding: 1.125rem clamp(1rem, 3vw, 1.25rem) 0.5rem;
     border: 1px solid var(--border-frame);
     border-radius: 1.125rem;
-    background-color: var(--project-surface);
+    background-color: var(--portfolio-card-bg);
   }
 
   .project-header {
@@ -129,7 +124,7 @@ const orderedProjects = (projects ?? [])
     overflow: hidden;
     border: 1px solid var(--border-divider);
     border-radius: 0.625rem;
-    background-color: var(--bg-secondary);
+    background-color: var(--portfolio-card-header-bg);
   }
 
   .project-preview img {

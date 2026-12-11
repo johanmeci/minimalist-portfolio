@@ -61,6 +61,29 @@ html.dark {
   --danger-color: #ef9184;
 }
 
+/* Card palette for the Experience and Projects sections. */
+:is(#experience, #projects) {
+  --portfolio-card-bg: var(--bg-primary);
+  --portfolio-card-header-bg: var(--bg-secondary);
+  --border-frame: #a19589;
+  --border-divider: #ded7ce;
+  --accent-color: #b43b15;
+  --chip-soft-bg: #eed7c9;
+  --chip-soft-border: #dbc0b1;
+  --chip-soft-text: #52210f;
+}
+
+html.dark :is(#experience, #projects) {
+  --portfolio-card-bg: var(--bg-secondary);
+  --portfolio-card-header-bg: #242221;
+  --border-frame: #454545;
+  --border-divider: #333333;
+  --accent-color: #ff9d73;
+  --chip-soft-bg: #442f26;
+  --chip-soft-border: #6a4d40;
+  --chip-soft-text: #f0c7af;
+}
+
 body {
   transition: var(--transition-theme);
 }

@@ -84,11 +84,10 @@ import { work } from "@cv";
 
   .work-window {
     --frame-padding: clamp(1rem, 3.4vw, 1.75rem);
-    --work-titlebar-bg: #f1e4d8;
     overflow: hidden;
     border: 1px solid var(--border-frame);
     border-radius: 0.875rem;
-    background-color: var(--bg-primary);
+    background-color: var(--portfolio-card-bg);
   }
 
   .work-titlebar {
@@ -99,7 +98,7 @@ import { work } from "@cv";
     gap: 0.75rem 1.25rem;
     padding: 0.875rem var(--frame-padding);
     border-bottom: 1px solid var(--border-frame);
-    background-color: var(--work-titlebar-bg);
+    background-color: var(--portfolio-card-header-bg);
   }
 
   .work-titlebar h3 {
@@ -165,12 +164,6 @@ import { work } from "@cv";
     padding: 0.25rem 0.625rem;
     border-radius: var(--radius-pill);
     font-size: 0.8rem;
-  }
-
-  :global(html.dark) .work-window {
-    --border-frame: var(--border-color);
-    --work-titlebar-bg: #30251f;
-    background-color: var(--bg-secondary);
   }
 
   @media print {
