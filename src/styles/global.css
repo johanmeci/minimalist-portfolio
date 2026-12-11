@@ -29,8 +29,9 @@
   --card-shadow: 0 3px 10px #4c2f1d13;
   --chip-bg: #332923;
   --chip-text: #fcfaf6;
-  --chip-soft-bg: #f0e5da;
-  --chip-soft-text: #574238;
+  --chip-soft-bg: #f3e2d5;
+  --chip-soft-text: #75472f;
+  --chip-soft-border: #e5c4ae;
   --danger-color: #bd4d44;
 
   /* Smooth theme transition */
@@ -56,6 +57,7 @@ html.dark {
   --chip-text: #ffffff;
   --chip-soft-bg: #3b2c24;
   --chip-soft-text: #dfc4b2;
+  --chip-soft-border: #6c4b39;
   --danger-color: #ef9184;
 }
 
@@ -67,6 +69,12 @@ body {
   font-family: var(--font-display);
   font-weight: 400;
   font-synthesis: none;
+}
+
+.technology-chip {
+  background-color: var(--chip-soft-bg);
+  border: 1px solid var(--chip-soft-border);
+  color: var(--chip-soft-text);
 }
 
 .dotted-hero {
