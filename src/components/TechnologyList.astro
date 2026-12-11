@@ -8,16 +8,17 @@ interface Props {
 interface Technology {
   name: string;
   format?: "png";
+  large?: boolean;
   wide?: boolean;
+  wordmark?: boolean;
 }
 
 const { technologies, label = "Technologies", showLogos = false } = Astro.props;
 
 const TECHNOLOGIES: Record<string, Technology> = {
   astro: { name: "Astro" },
-  braze: { name: "Braze", format: "png", wide: true },
+  braze: { name: "Braze", format: "png", wordmark: true },
   css: { name: "CSS" },
-  emailonacid: { name: "Email on Acid", format: "png" },
   git: { name: "Git" },
   github: { name: "GitHub" },
   gsap: { name: "GSAP", wide: true },
@@ -31,9 +32,9 @@ const TECHNOLOGIES: Record<string, Technology> = {
   resend: { name: "Resend" },
   salesforcemarketingcloud: { name: "Salesforce Marketing Cloud" },
   shadcn: { name: "shadcn/ui" },
-  stripo: { name: "Stripo" },
+  stripo: { name: "Stripo", large: true },
   supabase: { name: "Supabase" },
-  tailwind: { name: "Tailwind CSS" },
+  tailwind: { name: "Tailwind CSS", large: true },
   typescript: { name: "TypeScript" },
 };
 
@@ -56,9 +57,16 @@ const TECHNOLOGY_ALIASES: Record<string, string> = {
       <li>
         {logo ? (
           <img
-            class:list={["technology-logo", { "technology-logo-wide": logo.wide }]}
+            class:list={[
+              "technology-logo",
+              {
+                "technology-logo-large": logo.large,
+                "technology-logo-wide": logo.wide,
+                "technology-logo-wordmark": logo.wordmark,
+              },
+            ]}
             src={`/assets/icons/${slug}-icon.${logo.format ?? "svg"}`}
-            alt=""
+            alt={logo.wordmark ? name : ""}
             width="28"
             height="28"
           />
@@ -74,7 +82,7 @@ const TECHNOLOGY_ALIASES: Record<string, string> = {
             />
           </svg>
         )}
-        <span class="technology-name">{name}</span>
+        {!logo?.wordmark && <span class="technology-name">{name}</span>}
       </li>
     );
   })}
@@ -126,8 +134,16 @@ const TECHNOLOGY_ALIASES: Record<string, string> = {
     filter: grayscale(1) brightness(0.5);
   }
 
+  .technology-logo-large {
+    --logo-size: 1.5rem;
+  }
+
   .technology-logo-wide {
     width: calc(var(--logo-size) * 1.6);
+  }
+
+  .technology-logo-wordmark {
+    width: calc(var(--logo-size) * 2);
   }
 
   @media screen {

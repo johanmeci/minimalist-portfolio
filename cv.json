@@ -39,7 +39,7 @@
       "url": "https://www.linkedin.com/company/takeoff-media/",
       "startDate": "2022-07-01",
       "endDate": null,
-      "summary": "→ Built reusable React components for a Next.js application using TypeScript. Content editors could configure section variants in Prismic to assemble and update landing pages themselves.\n\n→ Design and execute responsive HTML email campaigns using Stripo, Email on Acid, Braze, and Salesforce Marketing Cloud for 100,000+ subscribers, ensuring cross-client compatibility and rendering consistency.\n\n→ Contribute to Vue.js projects across the team's mixed frontend stack, ensuring performance optimization and long-term code maintainability.",
+      "summary": "→ Built reusable React components for a Next.js application using TypeScript. Content editors could configure section variants in Prismic to assemble and update landing pages themselves.\n\n→ Design and execute responsive HTML email campaigns using Stripo, Braze, and Salesforce Marketing Cloud for 100,000+ subscribers, ensuring cross-client compatibility and rendering consistency.\n\n→ Contribute to Vue.js projects across the team's mixed frontend stack, ensuring performance optimization and long-term code maintainability.",
       "technologies": [
         "Next.js",
         "React",
@@ -49,7 +49,6 @@
         "Salesforce Marketing Cloud",
         "Braze",
         "Stripo",
-        "Email on Acid",
         "Vue.js",
         "REST API"
       ]
@@ -264,15 +263,6 @@
         "Email Development",
         "Marketing",
         "Templates"
-      ]
-    },
-    {
-      "name": "Email on Acid",
-      "level": "Advanced",
-      "keywords": [
-        "Email Testing",
-        "Quality Assurance",
-        "Marketing"
       ]
     }
   ],

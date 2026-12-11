@@ -1,0 +1,70 @@
+---
+import Section from "@/components/Section.astro";
+import CV from "@/icons/CV.astro";
+import Mail from "@/icons/Mail.astro";
+import { basics } from "@cv";
+
+const { email, profiles } = basics;
+const cv = profiles.find(({ network }) => network === "CV");
+---
+
+<Section title="Get in touch" id="contact">
+  <Mail slot="icon" />
+  <div class="contact-links" data-reveal>
+    {email && (
+      <a
+        class="keycap contact-action"
+        href={`mailto:${email}`}
+        data-analytics-event="contact_click"
+        data-analytics-label="email"
+        data-analytics-location="contact"
+      >
+        <span aria-hidden="true"><Mail /></span>
+        Email me
+      </a>
+    )}
+    {cv && (
+      <a
+        class="keycap contact-action"
+        href={cv.url}
+        download
+        data-analytics-event="cv_download_click"
+        data-analytics-label="cv"
+        data-analytics-location="contact"
+      >
+        <span aria-hidden="true"><CV /></span>
+        Download CV
+      </a>
+    )}
+  </div>
+</Section>
+
+<style>
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+  }
+
+  .contact-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 35px;
+    padding-inline: 0.625rem;
+    font-size: 0.8rem;
+  }
+
+  .contact-action :global(svg) {
+    display: block;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  @media print {
+    :global(#contact) {
+      display: none;
+    }
+  }
+</style>

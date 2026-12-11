@@ -176,6 +176,27 @@ a:hover {
   color: color-mix(in srgb, var(--accent-color), white 20%);
 }
 
+.keycap:is(a, button) {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.keycap:is(a, button):hover {
+  color: var(--text-secondary);
+  box-shadow: var(--card-shadow);
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .keycap:is(a, button):hover {
+    transform: translateY(-3px);
+  }
+
+  .keycap:is(a, button):active {
+    transform: translateY(-1px) scale(0.96);
+  }
+}
+
 /* Icon styles */
 .icon-container svg {
   transition: all 180ms ease;

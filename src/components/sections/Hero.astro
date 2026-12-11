@@ -253,24 +253,6 @@ const printInfo = [email, linkedUrl].filter(Boolean).join(" • ");
     padding: 4px;
     height: 32px;
     width: 32px;
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .social-links > :global(:is(a, button):hover) {
-    color: var(--text-secondary);
-    transform: translateY(-3px);
-    box-shadow: var(--card-shadow);
-    text-decoration: none;
-  }
-
-  .social-links > :global(:is(a, button):focus-visible) {
-    outline: 2px solid var(--accent-color);
-    outline-offset: 2px;
-  }
-
-  .social-links > :global(:is(a, button):active) {
-    transform: translateY(-1px) scale(0.96);
   }
 
   @media screen and (max-width: 768px) {

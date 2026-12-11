@@ -9,6 +9,12 @@ const { technologies } = Astro.props;
 ---
 
 <technology-carousel>
+  <button
+    class="carousel-toggle"
+    type="button"
+    aria-label="Pause technologies carousel"
+    aria-pressed="false"
+  ></button>
   <div class="carousel-window">
     <div class="carousel-track">
       <TechnologyList technologies={technologies} showLogos />
@@ -23,7 +29,8 @@ const { technologies } = Astro.props;
     connectedCallback() {
       const track = this.querySelector(".carousel-track");
       const list = track?.querySelector("ul");
-      if (!track || !list || list.children.length < 2) return;
+      const toggle = this.querySelector<HTMLButtonElement>(".carousel-toggle");
+      if (!track || !list || !toggle || list.children.length < 2) return;
 
       const copy = list.cloneNode(true) as HTMLUListElement;
       copy.setAttribute("aria-hidden", "true");
@@ -34,10 +41,17 @@ const { technologies } = Astro.props;
       });
       observer.observe(this);
 
+      const togglePause = () => {
+        const paused = toggle.getAttribute("aria-pressed") === "true";
+        toggle.setAttribute("aria-pressed", String(!paused));
+      };
+      toggle.addEventListener("click", togglePause);
+
       this.setAttribute("data-ready", "");
 
       this.cleanup = () => {
         observer.disconnect();
+        toggle.removeEventListener("click", togglePause);
         copy.remove();
       };
     }
@@ -53,6 +67,11 @@ const { technologies } = Astro.props;
 <style>
   technology-carousel {
     display: block;
+    position: relative;
+  }
+
+  .carousel-toggle {
+    display: none;
   }
 
   .carousel-track > :global(ul[aria-hidden="true"]) {
@@ -93,6 +112,34 @@ const { technologies } = Astro.props;
 
     @keyframes scroll-technologies {
       to { transform: translateX(-50%); }
+    }
+  }
+
+  @media screen and (hover: hover) and (prefers-reduced-motion: no-preference) {
+    [data-ready][data-in-view]:hover .carousel-track {
+      animation-play-state: paused;
+    }
+  }
+
+  @media screen and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+    [data-ready] .carousel-toggle {
+      display: block;
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+
+    .carousel-toggle[aria-pressed="true"] + .carousel-window .carousel-track {
+      animation-play-state: paused;
+    }
+  }
+
+  @media screen and (max-width: 620px) and (prefers-reduced-motion: no-preference) {
+    [data-ready] .carousel-track {
+      animation-duration: 84s;
     }
   }
 </style>
