@@ -7,24 +7,24 @@
     {
       "id": "scheduling",
       "title": "Preventing double bookings",
-      "description": "Two receptionists can see the same time as available and try to book it for the same dentist.",
+      "description": "Two receptionists can see the same time as available for a dentist before either booking is saved.",
       "evidence": {
         "caption": "08:00 is available. 08:30, 09:00, and 09:30 are occupied. Fictional data.",
-        "linkLabel": "View full booking form",
+        "linkLabel": "View booking screenshot",
         "src": "/assets/projects/clinic-dentist-booking.jpg",
         "alt": "Appointment form with the start-time menu open for a selected dentist and date.",
         "width": 1260,
         "height": 548
       },
-      "note": "I built the form to disable start times that are already taken for the chosen dentist and date, and to check the requested duration. If two bookings still overlap, a PostgreSQL constraint rejects one and the app lets reception staff choose another time."
+      "note": "The form disables occupied start times and checks the entire appointment against the dentist’s existing bookings. If overlapping requests still reach the database, PostgreSQL rejects one and the app lets the receptionist choose another time."
     },
     {
       "id": "dental-history",
       "title": "Keeping a history of dental changes",
       "description": "The chart shows the current state of each tooth. After treatment, the timeline keeps a record of the tooth, the surface, the previous diagnosis, and the treatment.",
       "evidence": {
-        "caption": "Tooth 16 went from decay to a resin filling. Fictional data.",
-        "linkLabel": "View full dental chart",
+        "caption": "The timeline records a resin filling for decay on tooth 16. Fictional data.",
+        "linkLabel": "View dental chart screenshot",
         "src": "/assets/projects/clinic-dentist-treatment-detail.jpg",
         "originalSrc": "/assets/projects/clinic-dentist-odontogram.jpg",
         "alt": "Treatment timeline entry for the chewing surface of tooth 16, marked as changed from decay to a resin filling.",
@@ -35,7 +35,7 @@
     {
       "id": "access",
       "title": "Access by role and clinic",
-      "description": "Reception staff can book visits at their clinic. When dental charting is enabled, they can open a patient’s chart in read-only mode. A dentist with access to that patient can record treatment, and the server rejects edits from reception accounts."
+      "description": "When dental charting is enabled, reception staff can view patient charts at their clinic in read-only mode. A dentist with access to the patient can record treatment. The server rejects edits from reception accounts."
     }
   ]
 }
