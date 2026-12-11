@@ -279,7 +279,7 @@
   "projects": [
     {
       "name": "Clinic Dentist",
-      "description": "Private client project: a full-stack platform for dental clinics that handles patient records, appointment scheduling, and treatment billing. It includes an interactive digital odontogram for clinical tracking and access controls for admins, dentists, and receptionists.",
+      "description": "A private client project for dental clinics. The pilot covered appointment scheduling, dental treatment history, and access by role and clinic.",
       "status": "In progress",
       "links": [],
       "image": "/assets/projects/clinic_dentist_project.jpeg",

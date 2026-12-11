@@ -1,47 +1,41 @@
 {
   "name": "Clinic Dentist",
-  "summary": "I built a full-stack platform for dental clinics. The documented pilot focused on patient records, appointment scheduling, and dental charts.",
+  "summary": "I built Clinic Dentist for a private client. The pilot helps reception staff avoid overlapping appointments and gives dentists a record of what changed after treatment.",
   "status": "In progress",
   "technologies": ["nextjs", "typescript", "supabase", "tailwind", "shadcn"],
   "sections": [
     {
       "id": "scheduling",
       "title": "Preventing double bookings",
-      "description": "Reception staff can see which times are occupied before booking. If two people try to book the same dentist at once, the database rejects the overlapping appointment.",
+      "description": "Two receptionists can see the same time as available and try to book it for the same dentist.",
       "evidence": {
-        "label": "Booking form",
+        "caption": "08:00 is available. 08:30, 09:00, and 09:30 are occupied. Fictional data.",
+        "linkLabel": "View full booking form",
         "src": "/assets/projects/clinic-dentist-booking.jpg",
-        "alt": "Booking form with a fictional patient. 08:00 is available, and 08:30, 09:00, and 09:30 are marked as occupied.",
+        "alt": "Appointment form with the start-time menu open for a selected dentist and date.",
         "width": 1260,
         "height": 548
       },
-      "decisions": [
-        {
-          "title": "Booking form",
-          "description": "The form fetches availability for the selected dentist and date, disables occupied start times, and checks the requested duration."
-        },
-        {
-          "title": "Database constraint",
-          "description": "PostgreSQL rejects overlapping active appointments for the same dentist. The app shows a recoverable conflict so staff can pick another time."
-        }
-      ]
+      "note": "I built the form to disable start times that are already taken for the chosen dentist and date, and to check the requested duration. If two bookings still overlap, a PostgreSQL constraint rejects one and the app lets reception staff choose another time."
     },
     {
       "id": "dental-history",
       "title": "Keeping a history of dental changes",
-      "description": "The chart shows the current state of each tooth. When a treatment changes that state, the timeline keeps the tooth, surface, previous diagnosis, and treatment so the dentist can follow what changed over time.",
+      "description": "The chart shows the current state of each tooth. After treatment, the timeline keeps a record of the tooth, the surface, the previous diagnosis, and the treatment.",
       "evidence": {
-        "label": "Dental chart and treatment history",
-        "src": "/assets/projects/clinic-dentist-odontogram.jpg",
-        "alt": "Dental chart and treatment timeline for a fictional record. The timeline shows a change from decay to a resin filling on tooth 16.",
-        "width": 1548,
-        "height": 1656
+        "caption": "Tooth 16 went from decay to a resin filling. Fictional data.",
+        "linkLabel": "View full dental chart",
+        "src": "/assets/projects/clinic-dentist-treatment-detail.jpg",
+        "originalSrc": "/assets/projects/clinic-dentist-odontogram.jpg",
+        "alt": "Treatment timeline entry for the chewing surface of tooth 16, marked as changed from decay to a resin filling.",
+        "width": 460,
+        "height": 116
       }
     },
     {
       "id": "access",
       "title": "Access by role and clinic",
-      "description": "Administrators, dentists, and reception staff use the same application. The interface shows the tools each role needs, and server-side checks enforce what each person can access within their clinic."
+      "description": "Reception staff can book visits at their clinic. When dental charting is enabled, they can open a patient’s chart in read-only mode. A dentist with access to that patient can record treatment, and the server rejects edits from reception accounts."
     }
   ]
 }

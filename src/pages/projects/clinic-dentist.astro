@@ -30,24 +30,13 @@ const bookingPreview = data.sections[0].evidence;
         </div>
       </CaseHeader>
 
-      {data.sections.map(({ id, title, description, evidence, decisions }) => (
+      {data.sections.map(({ id, title, description, evidence, note }) => (
         <section class="case-section case-column" id={id} aria-labelledby={`${id}-title`} data-reveal>
           <h2 id={`${id}-title`}>{title}</h2>
           <p>{description}</p>
 
           {evidence && (
-            <figure class="evidence">
-              <figcaption>
-                <span>{evidence.label} · Fictional data</span>
-                <a
-                  href={evidence.src}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`View full-size image: ${evidence.label} (opens in a new tab)`}
-                >
-                  View full size <span aria-hidden="true">↗</span>
-                </a>
-              </figcaption>
+            <figure class:list={["evidence", { "evidence-detail": evidence.originalSrc }]}>
               <img
                 src={evidence.src}
                 alt={evidence.alt}
@@ -56,19 +45,21 @@ const bookingPreview = data.sections[0].evidence;
                 loading={id === "scheduling" ? "eager" : "lazy"}
                 decoding="async"
               />
+              <figcaption>
+                <span>{evidence.caption}</span>
+                <a
+                  href={evidence.originalSrc ?? evidence.src}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${evidence.linkLabel} (opens in a new tab)`}
+                >
+                  {evidence.linkLabel} <span aria-hidden="true">↗</span>
+                </a>
+              </figcaption>
             </figure>
           )}
 
-          {decisions && (
-            <dl class="decisions">
-              {decisions.map(({ title, description }) => (
-                <div>
-                  <dt>{title}</dt>
-                  <dd>{description}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
+          {note && <p>{note}</p>}
         </section>
       ))}
     </article>
@@ -134,61 +125,32 @@ const bookingPreview = data.sections[0].evidence;
     background-color: var(--bg-secondary);
   }
 
+  .evidence-detail {
+    width: min(100%, 462px);
+  }
+
   .evidence figcaption {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
     column-gap: 1rem;
-    padding: 0.25rem 1rem;
+    padding: 0.5rem 1rem 0.25rem;
+    border-top: 1px solid var(--border-divider);
     color: var(--text-muted);
     font-size: 0.85rem;
+    line-height: 1.4;
   }
 
   .evidence img {
     display: block;
     width: 100%;
     height: auto;
-    border-top: 1px solid var(--border-divider);
-  }
-
-  .decisions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-    margin: 0;
-  }
-
-  .decisions div {
-    padding: 1rem;
-    border: 1px solid var(--border-frame);
-    border-radius: 0.875rem;
-  }
-
-  :global(html.dark) .decisions div {
-    background-color: var(--bg-secondary);
-  }
-
-  .decisions dt {
-    margin-bottom: 0.35rem;
-    color: var(--text-primary);
-    font-weight: 700;
-  }
-
-  .decisions dd {
-    margin: 0;
-    color: var(--text-secondary);
-    font-size: 0.9rem;
-    line-height: 1.6;
   }
 
   @media (max-width: 560px) {
-    .decisions {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .evidence figcaption {
-      padding-top: 0.6rem;
+    h2 {
+      text-wrap: balance;
     }
   }
 
@@ -197,8 +159,7 @@ const bookingPreview = data.sections[0].evidence;
       display: none;
     }
 
-    .evidence,
-    .decisions div {
+    .evidence {
       break-inside: avoid;
     }
   }
